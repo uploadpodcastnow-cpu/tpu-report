@@ -244,7 +244,7 @@ function build(data){
       var LB=function(t){return LBM[t]||t;};
       var latest=function(p){var rs=all.filter(function(r){return r.platform===p;}),lm=rs.map(function(r){return r.month;}).sort().pop();return {lm:lm,rs:rs.filter(function(r){return r.month===lm;})};};
       // Views a platform had in a month (episodes, reels, clips, or listens for audio apps).
-      var pviews=function(p,m){var names=p==='YouTube'?['YouTube','YouTube Shorts']:[p];return data.filter(function(r){return r.month===m&&names.indexOf(r.platform)>-1&&/^(episode_video|episode_audio|reel|clip)$/.test(r.metric)&&num(r.value)!=null;}).reduce(function(a,r){return a+num(r.value);},0);};
+      var pviews=function(p,m){var names=p==='YouTube'?['YouTube','YouTube Shorts']:[p];var anyAudio=p==='Podcast apps';return data.filter(function(r){return r.month===m&&(names.indexOf(r.platform)>-1||(anyAudio&&r.metric==='episode_audio'))&&/^(episode_video|episode_audio|reel|clip)$/.test(r.metric)&&num(r.value)!=null;}).reduce(function(a,r){return a+num(r.value);},0);};
       var allBlock=function(){
         var P=plats.map(function(p){var L=latest(p);return {p:p,lm:L.lm,rs:L.rs,w:pviews(p,L.lm)};}).filter(function(x){return x.w>0;});
         if(!P.length)return block(plats[0]);
