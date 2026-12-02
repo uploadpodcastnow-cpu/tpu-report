@@ -56,7 +56,7 @@ function build(data){
       var set=c[0]!=='clip_color'||S.vivid_clip==='No'?hx(S[c[0]]):null;
       box.style.setProperty(c[1],set||toHex(hs[c[2]],SAT(hs[c[2]]),L(hs[c[2]])));});
   })();
-  var CV={total:'var(--accent)',episodes:'var(--c-ep)',reels:'var(--c-reel)',clips:'var(--c-clip)'};
+  var CV={total:'var(--accent)',episodes:'var(--c-ep)',views:'var(--c-ep)',listens:'var(--c-reel)',reels:'var(--c-reel)',clips:'var(--c-clip)'};
   var TD=function(k){return '<span class="t-tdot" style="background:'+CV[k]+'"></span>';};
   var yes=function(v){return /^(yes|true|y|1)$/i.test(v||'');};
   var months=data.filter(function(r){return r.metric==='approved'&&yes(r.value);}).map(function(r){return r.month;}).sort();
@@ -86,7 +86,7 @@ function build(data){
   var yearOf=function(m){return m.slice(0,4);};
   var years=months.map(yearOf).filter(function(y,i,a){return a.indexOf(y)===i;});
   function totals(ms){var au=sum(by(ms,'episode_audio')),vi=sum(by(ms,'episode_video')),re=sum(by(ms,'reel')),cl=showClips?sum(by(ms,'clip')):0;
-    return {total:au+vi+re+cl,episodes:au+vi,reels:re,clips:cl};}
+    return {total:au+vi+re+cl,episodes:au+vi,views:vi,listens:au,reels:re,clips:cl};}
   var series=months.map(function(m){var t=totals([m]);t.month=m;return t;});
   var latest=months[months.length-1];
   var state={kind:'month',month:latest,n:0,year:yearOf(latest),metric:'total'};
@@ -195,7 +195,9 @@ function build(data){
     var when=multi?'From '+v.short+' ('+ms.length+' months'+(v.note?' of data so far':'')+')':'In '+monthName(ms[0]);
     h+='<p class="t-lede">'+when+', your content earned <b>'+fmt(cur.total)+'</b> views and listens across every platform'+(prev&&prev.total?', <b>'+(cur.total>=prev.total?'up ':'down ')+Math.abs((cur.total-prev.total)/prev.total*100).toFixed(1)+'%</b> from '+pv.label:'')+'.'+(multi?' That is an average of <b>'+fmt(cur.total/ms.length)+'</b> a month.':'')+'</p>';
     if(ms.some(isH))h+='<p class="t-hnote"><b>Early history:</b> before '+monthName(HB)+', these numbers include YouTube and podcast apps only. Other platforms don\'t keep records that far back. Full reporting with every platform starts in '+monthName(HB)+'.</p>';
-    var cards=[['total','Total views &amp; listens',1],['episodes','Episode listens &amp; views']];if(SR)cards.push(['reels','Reel views']);if(SC)cards.push(['clips','Clip views']);
+    var cards=[['total','Total views &amp; listens',1],['episodes','Episode listens &amp; views']];
+    // Episodes-only shows (no reels or clips): split the episode card into views and listens so it doesn't repeat the total.
+    if(!SR&&!SC)cards=[['total','Total views &amp; listens',1],['views','Episode views'],['listens','Episode listens']];if(SR)cards.push(['reels','Reel views']);if(SC)cards.push(['clips','Clip views']);
     h+='<section class="t-sec t-hsec">'+HELP('Where these numbers come from','Every view and listen during the period, on all of your content (new and older), taken from each platform\'s own analytics: YouTube Studio, Meta (Facebook and Instagram), TikTok, X, LinkedIn, Spotify, Apple Podcasts and your podcast host for other apps. Every play counts, so these are total views and listens. The percent compares with the period before.')+'<h2 class="t-h2">Overview <span>metrics</span></h2><p class="t-sub">Everything viewed or listened to '+(multi?'during these '+ms.length+' months':'during the month')+', on all of your content.'+(pv?' The green or red percent shows how much each number went up or down compared with '+pv.label+'.':'')+'</p><div class="t-kpis">';
     cards.forEach(function(c){h+='<div class="t-card t-kpi'+(c[2]?' hero':' t-typed')+'"'+(c[2]?'':' style="--tc:'+CV[c[0]]+'"')+'><div class="t-klabel">'+(c[2]?'':TD(c[0]))+c[1]+'</div><div class="t-kval">'+fmt(cur[c[0]])+'</div><div class="t-kchg">'+(chg(c[0])||'&nbsp;')+'</div></div>';});
     h+='</div></section>';
