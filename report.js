@@ -405,10 +405,17 @@ function build(data){
     var pts=vals.map(function(v,i){return x(i)+','+y(v);}).join(' ');
     s+='<polygon points="'+x(0)+','+y(0)+' '+pts+' '+x(vals.length-1)+','+y(0)+'" fill="'+col+'" opacity=".1"/>';
     s+='<polyline points="'+pts+'" fill="none" stroke="'+col+'" stroke-width="2.5"/>';
-    var every=W<560?2:1;
+    // Month labels: fit them to the room. Every month when there's space; on longer ranges every 2nd, 3rd or 6th month
+    // (lined up on Jan/Apr/Jul/Oct); on very long ranges just the year, at each January.
+    var per=ser.length>1?(W-g.L-g.R-16)/(ser.length-1):W,need=48,mo=function(p){return +p.month.split('-')[1];};
+    var step=[1,2,3,6].filter(function(n){return per*n>=need;})[0],yearsOnly=!step;
+    var labelAt=function(p,i){if(yearsOnly)return mo(p)===1||(i===0&&mo(p)<=6);return step===1?true:step===2?i%2===0:(mo(p)-1)%step===0;};
+    var labelOf=function(p){return yearsOnly?p.month.split('-')[0]:monthShort(p.month);};
+    var dotR=per<9?2:per<16?2.75:3.5;
+    if(yearsOnly)ser.forEach(function(p,i){if(i>0&&mo(p)===1)s+='<line x1="'+x(i)+'" x2="'+x(i)+'" y1="'+(H-28)+'" y2="'+(H-22)+'" stroke="#d6d2c7"/>';});
     ser.forEach(function(p,i){var sel=on[p.month],big=sel&&!multi;
-      s+='<circle cx="'+x(i)+'" cy="'+y(vals[i])+'" r="'+(big?6:sel?4.5:3.5)+'" fill="'+(sel?col:'#fff')+'" stroke="'+col+'" stroke-width="2"/>';
-      if(i%every===0||big)s+='<text x="'+x(i)+'" y="'+(H-8)+'" text-anchor="middle"'+(sel?' font-weight="700" style="fill:#1c1c1a"':'')+'>'+monthShort(p.month)+'</text>';
+      s+='<circle cx="'+x(i)+'" cy="'+y(vals[i])+'" r="'+(big?6:sel?Math.max(dotR,3.5)+1:dotR)+'" fill="'+(sel?col:'#fff')+'" stroke="'+col+'" stroke-width="'+(per<9?1.5:2)+'"/>';
+      if(labelAt(p,i)||big)s+='<text x="'+x(i)+'" y="'+(H-8)+'" text-anchor="middle"'+(big?' font-weight="700" style="fill:#1c1c1a"':'')+'>'+(big?monthShort(p.month):labelOf(p))+'</text>';
       if(big)s+='<text x="'+x(i)+'" y="'+(y(vals[i])-12)+'" text-anchor="'+(x(i)>W-60?'end':'middle')+'" font-weight="700" style="fill:#1c1c1a;font-size:12px">'+fmt(vals[i])+'</text>';
       s+='<rect class="t-hit" data-m="'+p.month+'" data-i="'+i+'" x="'+(x(i)-g.half)+'" y="0" width="'+(g.half*2)+'" height="'+(H-20)+'" fill="transparent" style="cursor:pointer"/>';});
     return s+'</svg>';
