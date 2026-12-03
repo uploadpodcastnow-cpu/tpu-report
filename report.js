@@ -233,6 +233,13 @@ function build(data){
     function audience(ms,printing){
       var DM=[['demo_age','Age'],['demo_gender','Gender'],['demo_country','Top countries'],['demo_city','Top cities'],['demo_device','How they watch'],['demo_source','How they found you'],['demo_subscribed','Subscribers vs. everyone else']];
       var all=data.filter(function(r){return ms.indexOf(r.month)>-1&&/^demo_/.test(r.metric)&&num(r.value)!=null;});
+      // One standard set of age groups for every platform. Groups that cross a standard boundary
+      // (Spotify's) are split by number of years; 60+ is split half 55-64, half 65+. Unknown is dropped.
+      var AGES=['13–17','18–24','25–34','35–44','45–54','55–64','65+'],SPLIT={'0-17':[[0,1]],'13-17':[[0,1]],'18-22':[[1,1]],'18-24':[[1,1]],'23-27':[[1,0.4],[2,0.6]],'25-34':[[2,1]],'28-34':[[2,1]],'35-44':[[3,1]],'45-54':[[4,1]],'45-59':[[4,2/3],[5,1/3]],'55-64':[[5,1]],'60+':[[5,0.5],[6,0.5]],'65+':[[6,1]]};
+      var ageFixed=false;(function(){var grp={},rest=[];all.forEach(function(r){if(r.metric!=='demo_age'){rest.push(r);return;}var k=r.platform+'|'+r.month;(grp[k]=grp[k]||[]).push(r);});
+        Object.keys(grp).forEach(function(k){var rs=grp[k],acc=[0,0,0,0,0,0,0],tot=0,odd=false;rs.forEach(function(r){var key=String(r.title).replace(/[–—]/g,'-').replace(/\s/g,''),sp=SPLIT[key];if(!sp)return;if(/^(0-17|18-22|23-27|28-34|45-59|60\+)$/.test(key))odd=true;sp.forEach(function(x){acc[x[0]]+=num(r.value)*x[1];});tot+=num(r.value);});
+          if(!tot)return;if(odd)ageFixed=true;AGES.forEach(function(a,i){rest.push({month:rs[0].month,metric:'demo_age',platform:rs[0].platform,title:a,detail:rs[0].detail,value:String(Math.round(acc[i]/tot*1000)/10)});});});
+        all=rest;})();
       if(!all.length)return '';
       var ORD=['YouTube','Facebook','Instagram','TikTok','Spotify','Apple Podcasts','Other apps'],plats=[];
       all.forEach(function(r){if(plats.indexOf(r.platform)<0)plats.push(r.platform);});
@@ -277,7 +284,7 @@ function build(data){
             s+='<div class="t-donut">'+sv+'<div class="t-gkey">'+g.map(function(r,i){return '<div><span class="t-sw" style="background:'+DC[i%DC.length]+'"></span>'+esc(LB(r.title))+' <b>'+num(r.value).toFixed(1)+'%</b></div>';}).join('')+'</div></div>';}
           else{var mx=Math.max.apply(null,g.map(function(r){return num(r.value);}).concat([1]));
             g.forEach(function(r){s+='<div class="t-row"><div>'+esc(LB(r.title))+'</div><div class="t-track"><div class="t-bar" style="width:'+Math.max(1.5,num(r.value)/mx*100)+'%"></div></div><div class="t-val">'+num(r.value).toFixed(1)+'%</div></div>';});}
-          if(d[0]==='demo_source')s+='<p class="t-dhint">Where viewers were on YouTube when they clicked play.</p>';
+          if(d[0]==='demo_source')s+='<p class="t-dhint">Where viewers were on YouTube when they clicked play.</p>';if(d[0]==='demo_age'&&ageFixed&&(!p||p==='Spotify'))s+='<p class="t-dhint">Spotify uses its own age groups, so they are fitted into these standard ranges by years.</p>';
           s+='</div>';});
         return s+'</div>';};
       var h2='<section class="t-sec t-hsec">'+HELP('Where this comes from','Percentages from each platform\'s own audience reports. YouTube and Spotify show the month itself; Facebook, Instagram and TikTok only show your current followers. Platforms share these as percentages only, and hide them when a month has too few views.')+'<h2 class="t-h2">Your <span>audience</span></h2><p class="t-sub">Who is watching and listening, from each platform\'s own audience data. Platforms share this as percentages only, and only when there are enough views to keep it anonymous.'+(ms.length>1?' For a range of months, this shows the most recent month with audience data.':'')+'</p>';
