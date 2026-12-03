@@ -59,7 +59,7 @@ function build(data){
   var CV={total:'var(--accent)',episodes:'var(--c-ep)',views:'var(--c-ep)',listens:'var(--c-reel)',reels:'var(--c-reel)',clips:'var(--c-clip)'};
   var TD=function(k){return '<span class="t-tdot" style="background:'+CV[k]+'"></span>';};
   var yes=function(v){return /^(yes|true|y|1)$/i.test(v||'');};
-  var months=data.filter(function(r){return r.metric==='approved'&&yes(r.value);}).map(function(r){return r.month;}).sort();
+  var months=data.filter(function(r){return r.metric==='approved'&&yes(r.value);}).map(function(r){return r.month;}).filter(function(m,i,a){return a.indexOf(m)===i;}).sort();
   if(!months.length){loading.hidden=true;root.hidden=false;
     root.innerHTML='<header class="t-head"><div><div class="t-logo">'+(S.logo_url?'<img src="'+esc(S.logo_url)+'" alt="'+esc(S.client_name)+'">':'<span class="t-badge"'+(S.badge_color?' style="background:'+esc(S.badge_color)+'"':'')+'>'+esc(S.client_name||'Your Podcast')+'</span>')+'</div><h1 class="t-title">Podcast <span>Impact</span> Report</h1></div><div class="t-right">'+(S.artwork_url?'<img class="t-art" src="'+esc(S.artwork_url)+'" alt="'+esc(S.client_name)+' show artwork">':'')+'</div></header>'
       +'<section class="t-sec t-card t-wait"><h2 class="t-h2">Your first report <span>is on its way</span></h2><p>We are gathering your numbers from every platform your show is on. Your first monthly report will appear right here as soon as it is ready, and every month after that it updates on its own.</p><p class="t-sub" style="margin:10px 0 0">You will see total views and listens, where your audience finds you, your top episodes and reels, and our recommendations.</p></section>'
