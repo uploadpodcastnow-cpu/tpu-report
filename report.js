@@ -111,10 +111,13 @@ function build(data){
     if(i-n<0)return null;var pm2=months.slice(i-n,i);
     return {months:pm2,label:n===1?monthName(pm2[0]):'the '+n+' months before'};}
 
+  var VORD=['YouTube','Facebook','X','LinkedIn','Instagram','TikTok'];
+  function vidPlats(o){var ps=[];Object.keys(o).forEach(function(k){if(k!=='Audio'&&ps.indexOf(k)<0)ps.push(k);});return ps.sort(function(a,b){var x=VORD.indexOf(a),y=VORD.indexOf(b);return (x<0?99:x)-(y<0?99:y);});}
+  function andList(a){return a.length<2?(a[0]||''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];}
   function topContent(ms){
     var te={};by(ms,'top_episode').forEach(function(r){var k=r.title;if(!te[k])te[k]={title:r.title,detail:r.detail,month:r.month,p:{},links:{},total:0};
       te[k].p[r.platform]=(te[k].p[r.platform]||0)+num(r.value);te[k].total+=num(r.value);if(isB(r))te[k].boosted=true;if(okUrl(r.link))te[k].links[r.platform]=r.link;});
-    var tes=Object.keys(te).map(function(k){var e=te[k];e.link=e.links.YouTube||e.links.Facebook||e.links.Audio||'';
+    var tes=Object.keys(te).map(function(k){var e=te[k];e.link=vidPlats(e.links).map(function(c){return e.links[c];})[0]||e.links.Audio||'';
       Object.keys(e.links).forEach(function(p){if(!e.link)e.link=e.links[p];});return e;}).sort(function(a,b){return b.total-a.total;});
     var tr=by(ms,'top_reel').sort(function(a,b){return num(b.value)-num(a.value);});
     return {eps:tes,reels:tr};
@@ -210,19 +213,22 @@ function build(data){
     // Full episodes released in this view: views (video) and listens (audio) per platform.
     var RE=by(ms,'released_episode');
     if(RE.length){
-      var VC=['YouTube','Facebook'],LC=['Audio'],AUD={'Audio':1,'Apple Podcasts':1,'Spotify':1,'Other podcast apps':1,'Other apps':1};
+      var VC,LC=['Audio'],AUD={'Audio':1,'Apple Podcasts':1,'Spotify':1,'Other podcast apps':1,'Other apps':1};
       var BK={};by(ms,'top_episode').forEach(function(r){if(isB(r)){BK[r.month+'|t|'+r.title]=1;if(r.detail)BK[r.month+'|d|'+r.detail]=1;}});
       var re={},ro=[];RE.forEach(function(r){var k=r.month+'|'+r.title;if(!re[k]){re[k]={title:r.title,detail:r.detail,month:r.month,p:{},links:{}};ro.push(re[k]);}
         var e=re[k],pl=AUD[r.platform]?'Audio':r.platform;if(isB(r)||BK[r.month+'|t|'+r.title]||(r.detail&&BK[r.month+'|d|'+r.detail]))e.boosted=true;e.p[pl]=(e.p[pl]||0)+num(r.value);if(okUrl(r.link)&&linkFits(pl,r.link)&&!e.links[pl])e.links[pl]=r.link;});
       ro.sort(function(a,b){return a.month<b.month?1:a.month>b.month?-1:0;});
+      var allP={};ro.forEach(function(e){Object.keys(e.p).forEach(function(k){allP[k]=1;});});VC=vidPlats(allP);if(!VC.length)VC=['YouTube'];var VTXT=andList(VC);
       var sm=function(e,cs){return cs.reduce(function(a,c){return a+(e.p[c]||0);},0);};
       var ICV='<svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>',ICL='<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/></svg>';
       var cell=function(e,cs,cls){var has=cs.some(function(c){return e.p[c]!=null;});return '<td class="t-num '+cls+'">'+(has?fmt(sm(e,cs)):'<span class="t-dash">—</span>')+'</td>';};
-      h+='<section class="t-sec t-card t-rel t-hsec">'+HELP('How this is counted','For each full episode released in this period: views are video plays on YouTube and Facebook, and listens are plays in podcast apps (from your podcast host), from release day to the end of the month. ✱ means the episode was boosted (paid promotion).')+'<h2 class="t-h2">Full episodes <span>released '+(multi?'in this time frame':'this month')+'</span></h2><p class="t-sub">Every full episode we released'+(multi?' from '+v.short:' in '+monthName(ms[0]))+'. <span class="t-key t-kv">'+ICV+' Views</span> are video plays on YouTube and Facebook. <span class="t-key t-kl">'+ICL+' Listens</span> are audio plays in podcast apps.</p>';
-      h+='<div class="t-wrap"><table class="t-table"><thead><tr><th>Episode</th><th class="t-num t-cv">'+ICV+' Views</th><th class="t-num t-cl">'+ICL+' Listens</th><th class="t-num">Total</th></tr></thead><tbody>';
-      var TV=0,TL=0;ro.forEach(function(e,ri){var vw=sm(e,VC),ls=sm(e,LC);TV+=vw;TL+=ls;var lk=e.links.YouTube||e.links.Facebook||e.links.Audio||'';
-        h+='<tr'+(ri>=10&&!printing?' class="t-more" hidden':'')+'><td>'+A(lk,esc(e.title))+(e.boosted?BST:'')+'<span class="t-small">'+esc(e.detail)+(multi?(e.detail?' · ':'')+monthName(e.month):'')+'</span></td>'+cell(e,VC,'t-cv')+cell(e,LC,'t-cl')+'<td class="t-num t-strong">'+fmt(vw+ls)+'</td></tr>';});
-      if(ro.length>1)h+='<tr class="t-totrow"><td><b>All '+ro.length+' episodes</b></td><td class="t-num t-cv"><b>'+fmt(TV)+'</b></td><td class="t-num t-cl"><b>'+fmt(TL)+'</b></td><td class="t-num t-strong">'+fmt(TV+TL)+'</td></tr>';
+      h+='<section class="t-sec t-card t-rel t-hsec">'+HELP('How this is counted','For each full episode released in this period: views are video plays on '+VTXT+', and listens are plays in podcast apps (from your podcast host), from release day to the end of the month. ✱ means the episode was boosted (paid promotion).')+'<h2 class="t-h2">Full episodes <span>released '+(multi?'in this time frame':'this month')+'</span></h2><p class="t-sub">Every full episode we released'+(multi?' from '+v.short:' in '+monthName(ms[0]))+'. <span class="t-key t-kv">'+ICV+' Views</span> are video plays on '+VTXT+'. <span class="t-key t-kl">'+ICL+' Listens</span> are audio plays in podcast apps. Each number links to that platform\'s copy.</p>';
+      h+='<div class="t-wrap"><table class="t-table"><thead><tr><th>Episode</th>'+VC.map(function(c){return '<th class="t-num t-cv">'+ICV+' '+c+'</th>';}).join('')+'<th class="t-num t-cl">'+ICL+' Listens</th><th class="t-num">Total</th></tr></thead><tbody>';
+      var PT={};VC.forEach(function(c){PT[c]=0;});
+      var pc=function(e,c,cls){var v=e.p[c];if(v==null)return '<td class="t-num '+cls+'"><span class="t-dash">—</span></td>';var lk2=e.links[c];return '<td class="t-num '+cls+'">'+(lk2?A(lk2,fmt(v),'t-nlink'):fmt(v))+'</td>';};
+      var TV=0,TL=0;ro.forEach(function(e,ri){var vw=sm(e,VC),ls=sm(e,LC);TV+=vw;TL+=ls;var lk=VC.map(function(c){return e.links[c];}).filter(Boolean)[0]||e.links.Audio||'';
+        h+='<tr'+(ri>=10&&!printing?' class="t-more" hidden':'')+'><td>'+A(lk,esc(e.title))+(e.boosted?BST:'')+'<span class="t-small">'+esc(e.detail)+(multi?(e.detail?' · ':'')+monthName(e.month):'')+'</span></td>'+VC.map(function(c){if(e.p[c]!=null)PT[c]+=e.p[c];return pc(e,c,'t-cv');}).join('')+pc(e,'Audio','t-cl')+'<td class="t-num t-strong">'+fmt(vw+ls)+'</td></tr>';});
+      if(ro.length>1)h+='<tr class="t-totrow"><td><b>All '+ro.length+' episodes</b></td>'+VC.map(function(c){return '<td class="t-num t-cv"><b>'+fmt(PT[c])+'</b></td>';}).join('')+'<td class="t-num t-cl"><b>'+fmt(TL)+'</b></td><td class="t-num t-strong">'+fmt(TV+TL)+'</td></tr>';
       h+='</tbody></table></div>'+(ro.length>10&&!printing?'<button type="button" class="t-tool t-seemore t-scr" style="margin-top:12px">See 10 more <span>('+(ro.length-10)+' more episodes)</span></button>':'')+(ro.some(function(e){return e.boosted;})?BNOTE:'')+'<p class="t-sub t-scr" style="margin:10px 0 0">Click a title to watch it.</p></section>';
     }
     h+='<section class="t-sec t-card"><h2 class="t-h2">Views <span>over time</span></h2><p class="t-sub">'+(multi?'The months in this view are highlighted.':'The 12 months up to '+monthName(ms[0])+'.')+'<span class="t-scr"> Click a month to open it.</span></p>';
@@ -343,9 +349,10 @@ function build(data){
       h+='<p class="t-sub" style="margin:12px 0 0">Each piece posted to a platform counts as one post'+(ce&&rows2.length&&rows2[0][3].length>1?'. Full episodes go out as both audio and video, so each one is posted in several places':'')+'.</p></section>';}
     var tc=topContent(ms),tes=tc.eps,tr=tc.reels;
     if(!multi&&(tes.length||tr.length)){h+='<div class="t-two t-sec">';
-      if(tes.length){h+='<section class="t-card t-hsec">'+HELP('How these are picked','Your episodes with the most views and listens during the month, new or older. Each number links to that platform\'s copy. ✱ means it was boosted (paid promotion).')+'<h2 class="t-h2">Top performing <span>episodes</span></h2><div class="t-wrap"><table class="t-table"><thead><tr><th>Episode</th><th class="t-num">YouTube</th><th class="t-num">Facebook</th><th class="t-num">Audio</th><th class="t-num">Total</th></tr></thead><tbody>';
-        var cell=function(e,p){return '<td class="t-num">'+(e.links[p]&&e.p[p]!=null?A(e.links[p],fmt(e.p[p]),'t-nlink'):fmt(e.p[p]))+'</td>';};
-        tes.forEach(function(e){h+='<tr><td>'+A(e.link,esc(e.title))+(e.boosted?BST:'')+'<span class="t-small">'+esc(e.detail)+'</span></td>'+cell(e,'YouTube')+cell(e,'Facebook')+cell(e,'Audio')+'<td class="t-num t-strong">'+fmt(e.total)+'</td></tr>';});
+      var tP={};tes.forEach(function(e){Object.keys(e.p).forEach(function(k){tP[k]=1;});});var TCOLS=vidPlats(tP);if(!TCOLS.length)TCOLS=['YouTube'];TCOLS.push('Audio');
+      if(tes.length){h+='<section class="t-card t-hsec">'+HELP('How these are picked','Your episodes with the most views and listens during the month, new or older. Each number links to that platform\'s copy. ✱ means it was boosted (paid promotion).')+'<h2 class="t-h2">Top performing <span>episodes</span></h2><div class="t-wrap"><table class="t-table"><thead><tr><th>Episode</th>'+TCOLS.map(function(c){return '<th class="t-num">'+c+'</th>';}).join('')+'<th class="t-num">Total</th></tr></thead><tbody>';
+        var cell=function(e,p){return '<td class="t-num">'+(e.links[p]&&e.p[p]!=null?A(e.links[p],fmt(e.p[p]),'t-nlink'):(e.p[p]!=null?fmt(e.p[p]):'<span class="t-dash">—</span>'))+'</td>';};
+        tes.forEach(function(e){h+='<tr><td>'+A(e.link,esc(e.title))+(e.boosted?BST:'')+'<span class="t-small">'+esc(e.detail)+'</span></td>'+TCOLS.map(function(c){return cell(e,c);}).join('')+'<td class="t-num t-strong">'+fmt(e.total)+'</td></tr>';});
         h+='</tbody></table></div>'+(tes.some(function(e){return e.boosted;})?BNOTE:'')+'</section>';}
       if(tr.length){h+='<section class="t-card t-hsec">'+HELP('How these are picked','The most-viewed reel on each platform during the month. Click a title to watch it. ✱ means it was boosted (paid promotion).')+'<h2 class="t-h2">Top performing <span>reels</span></h2><div class="t-wrap"><table class="t-table"><thead><tr><th>Platform</th><th>Title</th><th class="t-num">Views</th></tr></thead><tbody>';
         tr.forEach(function(r){h+='<tr><td>'+esc(r.platform)+'</td><td>'+A(r.link,esc(r.title))+(isB(r)?BST:'')+'</td><td class="t-num t-strong">'+fmt(num(r.value))+'</td></tr>';});
