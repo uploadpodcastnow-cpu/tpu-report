@@ -26,7 +26,14 @@ function parseCSV(text){
     else if(c=='\n'||c=='\r'){ if(c=='\r'&&text[i+1]=='\n') i++; row.push(f); rows.push(row); row=[]; f=''; }
     else f+=c; }
   if(f!==''||row.length){row.push(f);rows.push(row);}
-  var h=rows.shift().map(function(s){return s.trim().toLowerCase();});
+  // The Data tab always has the same 8 columns in this order. If row 1 (the header) has been
+  // typed over by mistake, use these names anyway, so one bad cell can't break the report.
+  var COLS=['month','metric','platform','title','detail','value','link','boosted'];
+  var first=(rows[0]||[]).map(function(s){return s.trim().toLowerCase();});
+  var h;
+  if(first[1]==='metric'||COLS.filter(function(k){return first.indexOf(k)>-1;}).length>=4){
+    rows.shift();h=first.map(function(k,j){return j<COLS.length&&COLS.indexOf(k)<0?COLS[j]:k;});
+  } else h=COLS.slice(); // header row missing or overwritten with data: keep that row as data
   return rows.filter(function(r){return r.some(function(x){return x.trim()!=='';});}).map(function(r){var o={};h.forEach(function(k,j){o[k]=(r[j]||'').trim();});return o;});
 }
 
@@ -471,7 +478,7 @@ var CK='tpu_report_'+DATA_URL,shown=false,touched=false,lastText='';
 root.addEventListener('click',function(){touched=true;});
 function store(t){try{localStorage.setItem(CK,t);}catch(e){}}
 function cached(){try{return localStorage.getItem(CK)||'';}catch(e){return '';}}
-function good(t){return /month\s*,\s*metric/i.test((t||'').slice(0,200));}
+function good(t){t=t||'';return !/^\s*</.test(t)&&/(^|\n)[^\n,]*,\s*(metric|setting|approved)\s*,/i.test(t.slice(0,3000));}
 function show(t){if(t===lastText)return;if(shown&&touched)return;lastText=t;shown=true;build(parseCSV(t));}
 var c0=cached();if(good(c0)){try{show(c0);}catch(e){}}
 function load(n){
