@@ -115,7 +115,9 @@ function build(data){
   function vidPlats(o){var ps=[];Object.keys(o).forEach(function(k){if(k!=='Audio'&&ps.indexOf(k)<0)ps.push(k);});return ps.sort(function(a,b){var x=VORD.indexOf(a),y=VORD.indexOf(b);return (x<0?99:x)-(y<0?99:y);});}
   function andList(a){return a.length<2?(a[0]||''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];}
   function topContent(ms){
-    var te={};by(ms,'top_episode').forEach(function(r){var k=r.title;if(!te[k])te[k]={title:r.title,detail:r.detail,month:r.month,p:{},links:{},total:0};
+    var TDRE=/\s*·?\s*total to date\s*$/i;
+    var te={};by(ms,'top_episode').forEach(function(r){var k=r.title,td=TDRE.test(r.detail||''),dt=(r.detail||'').replace(TDRE,'');if(!te[k])te[k]={title:r.title,detail:dt,month:r.month,p:{},links:{},total:0,td:{}};
+      if(!te[k].detail&&dt)te[k].detail=dt;if(td)te[k].td[r.platform]=1;
       te[k].p[r.platform]=(te[k].p[r.platform]||0)+num(r.value);te[k].total+=num(r.value);if(isB(r))te[k].boosted=true;if(okUrl(r.link))te[k].links[r.platform]=r.link;});
     var tes=Object.keys(te).map(function(k){var e=te[k];e.link=vidPlats(e.links).map(function(c){return e.links[c];})[0]||e.links.Audio||'';
       Object.keys(e.links).forEach(function(p){if(!e.link)e.link=e.links[p];});return e;}).sort(function(a,b){return b.total-a.total;});
@@ -351,11 +353,13 @@ function build(data){
     if(!multi&&(tes.length||tr.length)){h+='<div class="t-two t-sec">';
       var tP={};tes.forEach(function(e){Object.keys(e.p).forEach(function(k){tP[k]=1;});});var TCOLS=vidPlats(tP);if(!TCOLS.length)TCOLS=['YouTube'];TCOLS.push('Audio');
       if(tes.length){h+='<section class="t-card t-hsec">'+HELP('How these are picked','Your episodes with the most views and listens during the month, new or older. Each number links to that platform\'s copy. ✱ means it was boosted (paid promotion).')+'<h2 class="t-h2">Top performing <span>episodes</span></h2><div class="t-wrap"><table class="t-table"><thead><tr><th>Episode</th>'+TCOLS.map(function(c){return '<th class="t-num">'+c+'</th>';}).join('')+'<th class="t-num">Total</th></tr></thead><tbody>';
-        var cell=function(e,p){return '<td class="t-num">'+(e.links[p]&&e.p[p]!=null?A(e.links[p],fmt(e.p[p]),'t-nlink'):(e.p[p]!=null?fmt(e.p[p]):'<span class="t-dash">—</span>'))+'</td>';};
+        var TDM='<span class="t-boost" title="Total views since it was posted">†</span>';
+        var cell=function(e,p){return '<td class="t-num">'+(e.links[p]&&e.p[p]!=null?A(e.links[p],fmt(e.p[p]),'t-nlink'):(e.p[p]!=null?fmt(e.p[p]):'<span class="t-dash">—</span>'))+(e.td[p]&&e.p[p]!=null?TDM:'')+'</td>';};
+        var tdPl=[];tes.forEach(function(e){Object.keys(e.td).forEach(function(p){if(tdPl.indexOf(p)<0)tdPl.push(p);});});
         tes.forEach(function(e){h+='<tr><td>'+A(e.link,esc(e.title))+(e.boosted?BST:'')+'<span class="t-small">'+esc(e.detail)+'</span></td>'+TCOLS.map(function(c){return cell(e,c);}).join('')+'<td class="t-num t-strong">'+fmt(e.total)+'</td></tr>';});
-        h+='</tbody></table></div>'+(tes.some(function(e){return e.boosted;})?BNOTE:'')+'</section>';}
-      if(tr.length){h+='<section class="t-card t-hsec">'+HELP('How these are picked','The most-viewed reel on each platform during the month. Click a title to watch it. ✱ means it was boosted (paid promotion).')+'<h2 class="t-h2">Top performing <span>reels</span></h2><div class="t-wrap"><table class="t-table"><thead><tr><th>Platform</th><th>Title</th><th class="t-num">Views</th></tr></thead><tbody>';
-        tr.forEach(function(r){h+='<tr><td>'+esc(r.platform)+'</td><td>'+A(r.link,esc(r.title))+(isB(r)?BST:'')+'</td><td class="t-num t-strong">'+fmt(num(r.value))+'</td></tr>';});
+        h+='</tbody></table></div>'+(tes.some(function(e){return e.boosted;})?BNOTE:'')+(tdPl.length?'<p class="t-sub" style="margin:'+(tes.some(function(e){return e.boosted;})?'4px':'10px')+' 0 0">† Older episode: total '+esc(andList(tdPl))+' views since it was posted, not only this month.</p>':'')+'</section>';}
+      if(tr.length){h+='<section class="t-card t-hsec">'+HELP('How these are picked','Your three most-viewed reels during the month, on whichever platforms they did best. Click a title to watch it. ✱ means it was boosted (paid promotion).')+'<h2 class="t-h2">Top performing <span>reels</span></h2><div class="t-wrap"><table class="t-table"><thead><tr><th>Platform</th><th>Title</th><th class="t-num">Views</th></tr></thead><tbody>';
+        tr=tr.slice(0,3);tr.forEach(function(r){h+='<tr><td>'+esc(r.platform)+'</td><td>'+A(r.link,esc(r.title))+(isB(r)?BST:'')+'</td><td class="t-num t-strong">'+fmt(num(r.value))+'</td></tr>';});
         h+='</tbody></table></div>'+(tr.some(isB)?BNOTE:'')+'<p class="t-sub t-scr" style="margin:10px 0 0">Click any underlined title to watch it.</p></section>';}
       h+='</div>';}
     if(multi&&(tes.length||tr.length)){
