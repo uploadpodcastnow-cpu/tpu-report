@@ -91,6 +91,7 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-si
 .kv dt{color:var(--mut)}.kv dd{margin:0;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
 .tool{display:inline-flex;align-items:center;gap:6px;font:400 12.5px Poppins,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 11px;cursor:pointer}
 .tool:hover{border-color:var(--acc)}
+.tool svg{width:14px;height:14px}
 #print{display:none}
 @page{margin:12mm}
 @media print{

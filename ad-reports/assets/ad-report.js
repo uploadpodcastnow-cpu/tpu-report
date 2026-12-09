@@ -167,9 +167,9 @@
     $('period').textContent = m ? mName(m.id) : mShort(M[0].id) + ' – ' + mShort(M[M.length - 1].id) + ' ' + M[M.length - 1].id.split('-')[0];
   }
 
-  var ICP = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg>';
+  var ICP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg>';
   function printBar() {
-    $('printBtns').innerHTML = '<button class="tool" type="button" data-print="page">' + ICP + (state.view === 'overview' ? 'This page' : 'This month') + '</button><button class="tool" type="button" data-print="all">' + ICP + 'Every month</button>';
+    $('printBtns').innerHTML = '<button class="tool" type="button" data-print="page">' + ICP + (state.view === 'overview' ? 'This view' : 'This month') + '</button><button class="tool" type="button" data-print="all">' + ICP + 'Every month</button>';
   }
   function doPrint(kind) {
     if (kind === 'all') {
