@@ -146,7 +146,7 @@
         if (r.subs) nt.push(fmt(r.subs) + ' new subscribers (' + cpl(r.spent / r.subs) + ' each)');
         if (r.notes) nt.push(r.notes);
         return '<tr><td>' + badge(r) + '</td><td>' + (u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(r.asset) + '</a>' : esc(r.asset)) +
-          (u2 ? '<a class="sm" href="' + esc(u2) + '" target="_blank" rel="noopener">Instagram</a>' : '') + (nt.length ? '<div class="rn">' + esc(nt.join(' · ')) + '</div>' : '') + '</td>' +
+          (u2 ? '<a class="sm" href="' + esc(u2) + '" target="_blank" rel="noopener">Instagram</a>' : '') + (nt.length ? '<div class="rn">' + esc(nt.join(' · ')) + '</div>' : '') + (r.source ? '<div class="rn src">Logged as: ' + esc(r.source) + '</div>' : '') + '</td>' +
           '<td class="num">' + (r.views ? fmt(r.views) : '—') + '</td><td class="num">' + (r.views && r.spent ? cpv(r.spent / r.views) : '—') + '</td>' + (r.lpv ? '<td class="num">' + fmt(r.lpv) + '</td><td class="num">' + (r.c != null ? cpl(r.c) : '—') + '</td>' : '<td class="num nr" colspan="2">Not reported</td>') + '<td class="num"><b>' + money(r.spent) + '</b></td></tr>';
       }).join('') + '</tbody></table></div></section>';
 

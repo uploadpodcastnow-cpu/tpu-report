@@ -21,7 +21,8 @@
      "cpl": null,
      "spent": 500,
      "subs": null,
-     "notes": "24,312 unique listeners · 106% of the delivered-impressions goal · $18.00 CPM"
+     "notes": "24,312 unique listeners · 106% of the delivered-impressions goal · $18.00 CPM",
+     "source": "Acast (audio ads)"
     }
    ],
    "stats": [
@@ -58,7 +59,8 @@
      "cpl": 0.07,
      "spent": 280,
      "subs": null,
-     "notes": ""
+     "notes": "",
+     "source": "Meta"
     },
     {
      "platform": "Meta",
@@ -70,7 +72,8 @@
      "cpl": 0.17,
      "spent": 500,
      "subs": null,
-     "notes": ""
+     "notes": "",
+     "source": "Meta"
     },
     {
      "platform": "YouTube",
@@ -82,7 +85,8 @@
      "cpl": null,
      "spent": 280,
      "subs": null,
-     "notes": ""
+     "notes": "",
+     "source": "Youtube"
     }
    ]
   },
@@ -102,7 +106,8 @@
      "cpl": 0.14,
      "spent": 280,
      "subs": null,
-     "notes": ""
+     "notes": "",
+     "source": "Meta"
     },
     {
      "platform": "Meta",
@@ -114,7 +119,8 @@
      "cpl": 0.17,
      "spent": 420,
      "subs": null,
-     "notes": ""
+     "notes": "",
+     "source": "Meta"
     },
     {
      "platform": "Meta",
@@ -126,7 +132,8 @@
      "cpl": null,
      "spent": 350,
      "subs": null,
-     "notes": ""
+     "notes": "",
+     "source": "Meta"
     },
     {
      "platform": "Meta",
@@ -138,7 +145,8 @@
      "cpl": 0.12,
      "spent": 160,
      "subs": null,
-     "notes": ""
+     "notes": "",
+     "source": "Meta"
     },
     {
      "platform": "YouTube",
@@ -150,7 +158,8 @@
      "cpl": null,
      "spent": 300,
      "subs": null,
-     "notes": ""
+     "notes": "",
+     "source": "Youtube"
     }
    ]
   },
@@ -168,7 +177,8 @@
      "cpl": null,
      "spent": 220,
      "subs": null,
-     "notes": ""
+     "notes": "",
+     "source": "Platform not listed in the sheet (YouTube link)"
     },
     {
      "platform": "Meta",
@@ -180,7 +190,8 @@
      "cpl": 0.14,
      "spent": 200,
      "subs": null,
-     "notes": ""
+     "notes": "",
+     "source": "FB"
     },
     {
      "platform": "Meta",
@@ -192,7 +203,8 @@
      "cpl": 0.2,
      "spent": 200,
      "subs": null,
-     "notes": ""
+     "notes": "",
+     "source": "FB"
     },
     {
      "platform": "Instagram",
@@ -204,7 +216,8 @@
      "cpl": 0.13,
      "spent": 200,
      "subs": null,
-     "notes": ""
+     "notes": "",
+     "source": "Insta"
     },
     {
      "platform": "Instagram",
@@ -216,7 +229,8 @@
      "cpl": 0.16,
      "spent": 160,
      "subs": null,
-     "notes": ""
+     "notes": "",
+     "source": "Insta"
     }
    ]
   },
@@ -234,7 +248,8 @@
      "cpl": 0.12,
      "spent": 300,
      "subs": null,
-     "notes": ""
+     "notes": "",
+     "source": "FB + Insta"
     },
     {
      "platform": "Meta + Instagram",
@@ -246,7 +261,8 @@
      "cpl": 0.17,
      "spent": 300,
      "subs": null,
-     "notes": ""
+     "notes": "",
+     "source": "FB + Insta"
     },
     {
      "platform": "Meta + Instagram",
@@ -258,7 +274,8 @@
      "cpl": 0.12,
      "spent": 300,
      "subs": null,
-     "notes": ""
+     "notes": "",
+     "source": "FB + Insta"
     }
    ]
   },
@@ -276,7 +293,8 @@
      "cpl": 0.06,
      "spent": 300,
      "subs": null,
-     "notes": ""
+     "notes": "",
+     "source": "Facebook/Insta · the reel links to the YouTube episode"
     },
     {
      "platform": "Meta + Insta",
@@ -288,7 +306,8 @@
      "cpl": 0.09,
      "spent": 300,
      "subs": null,
-     "notes": ""
+     "notes": "",
+     "source": "Facebook/Insta · the reel links to the YouTube episode"
     },
     {
      "platform": "YouTube",
@@ -300,7 +319,8 @@
      "cpl": 0.07,
      "spent": 100,
      "subs": null,
-     "notes": ""
+     "notes": "",
+     "source": "Sprizzy / YouTube"
     },
     {
      "platform": "YouTube",
@@ -312,7 +332,8 @@
      "cpl": 0.08,
      "spent": 100,
      "subs": null,
-     "notes": ""
+     "notes": "",
+     "source": "Sprizzy / YouTube"
     },
     {
      "platform": "Shorts",
@@ -324,7 +345,8 @@
      "cpl": 0.32,
      "spent": 100,
      "subs": null,
-     "notes": ""
+     "notes": "",
+     "source": "Sprizzy / YouTube · boosted Short"
     },
     {
      "platform": "Shorts",
@@ -336,7 +358,8 @@
      "cpl": 0.42,
      "spent": 100,
      "subs": null,
-     "notes": ""
+     "notes": "",
+     "source": "Sprizzy / YouTube · boosted Short"
     }
    ]
   },
@@ -354,7 +377,8 @@
      "cpl": 0.05,
      "spent": 350,
      "subs": null,
-     "notes": ""
+     "notes": "",
+     "source": "Meta (reel) · the linked reel is not the promoted one; it was uploaded again"
     },
     {
      "platform": "YouTube",
@@ -366,7 +390,8 @@
      "cpl": null,
      "spent": 200,
      "subs": null,
-     "notes": ""
+     "notes": "",
+     "source": "Youtube · sprizzy"
     },
     {
      "platform": "YouTube",
@@ -378,7 +403,8 @@
      "cpl": null,
      "spent": 200,
      "subs": null,
-     "notes": ""
+     "notes": "",
+     "source": "Youtube · direct youtube"
     },
     {
      "platform": "YouTube",
@@ -390,7 +416,8 @@
      "cpl": null,
      "spent": 250,
      "subs": null,
-     "notes": ""
+     "notes": "",
+     "source": "Youtube · direct youtube"
     }
    ]
   },
@@ -408,7 +435,8 @@
      "cpl": null,
      "spent": 300,
      "subs": null,
-     "notes": ""
+     "notes": "",
+     "source": "Youtube · YT Direct"
     },
     {
      "platform": "Meta",
@@ -420,7 +448,8 @@
      "cpl": 0.17,
      "spent": 300,
      "subs": null,
-     "notes": ""
+     "notes": "",
+     "source": "Meta · Meta Reel"
     },
     {
      "platform": "YouTube",
@@ -432,7 +461,8 @@
      "cpl": null,
      "spent": 300,
      "subs": null,
-     "notes": ""
+     "notes": "",
+     "source": "Youtube · YT Direct"
     },
     {
      "platform": "Shorts",
@@ -444,7 +474,8 @@
      "cpl": null,
      "spent": 100,
      "subs": null,
-     "notes": ""
+     "notes": "",
+     "source": "Youtube SHORT · YT direct SHORT"
     }
    ]
   },
@@ -462,7 +493,8 @@
      "cpl": 0.11,
      "spent": 240,
      "subs": null,
-     "notes": ""
+     "notes": "",
+     "source": "Meta · Meta Reel/YT Ep Land"
     },
     {
      "platform": "Meta",
@@ -474,7 +506,8 @@
      "cpl": 0.23,
      "spent": 240,
      "subs": null,
-     "notes": ""
+     "notes": "",
+     "source": "Meta · Meta Reel/YT Ep Land"
     },
     {
      "platform": "YouTube",
@@ -486,7 +519,8 @@
      "cpl": null,
      "spent": 250,
      "subs": null,
-     "notes": ""
+     "notes": "",
+     "source": "Youtube · YT Direct"
     },
     {
      "platform": "Shorts",
@@ -498,7 +532,8 @@
      "cpl": null,
      "spent": 250,
      "subs": 509,
-     "notes": ""
+     "notes": "",
+     "source": "Youtube SHORT · YT direct SHORT"
     }
    ],
    "stats": [
@@ -523,7 +558,8 @@
      "cpl": 0.01,
      "spent": 225,
      "subs": null,
-     "notes": ""
+     "notes": "",
+     "source": "Meta · Meta Reel/YT Ep Land"
     },
     {
      "platform": "Meta",
@@ -535,7 +571,8 @@
      "cpl": 0.03,
      "spent": 280,
      "subs": null,
-     "notes": ""
+     "notes": "",
+     "source": "Meta · Meta Ep. Core/Ex Land"
     },
     {
      "platform": "YouTube",
@@ -547,7 +584,8 @@
      "cpl": null,
      "spent": 245,
      "subs": null,
-     "notes": "Final numbers pending: this ad ran through Dec 8"
+     "notes": "Final numbers pending: this ad ran through Dec 8",
+     "source": "Youtube · YT Direct"
     },
     {
      "platform": "Shorts",
@@ -559,7 +597,8 @@
      "cpl": null,
      "spent": 250,
      "subs": null,
-     "notes": ""
+     "notes": "",
+     "source": "Youtube SHORT · YT direct SHORT"
     }
    ]
   }

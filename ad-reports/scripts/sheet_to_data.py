@@ -5,7 +5,8 @@ Usage: python3 scripts/sheet_to_data.py <values.json> <client-folder>
 
 values.json is the tab's cell values as a list of rows (what the Google Sheets get_values call returns,
 either the bare list or {"values": [...]}). Row 1 is the header:
-month, platform, asset, link, link2, views, lpv, cpl, spent, subs, notes
+month, platform, asset, link, link2, views, lpv, cpl, spent, subs, notes, source
+- source (optional) is how the ad is labelled in the monthly source tab (where it ran). Shown under the ad name.
 - month is YYYY-MM. platform is Meta, Instagram, Meta + Instagram, YouTube, Shorts or Acast.
 - A row whose platform is "Month note" adds a note under that month's heading (text in the notes column).
 - Platform "Insight" (month: all): asset = takeaway title, notes = takeaway text. Shown under Key takeaways on the Overview.
@@ -40,7 +41,7 @@ def main(values_path, folder):
         return a.strip(), b.strip()
     for r in rows[1:]:
         r = list(r) + [''] * (len(hdr) - len(r))
-        o = {k: str(v).strip() if k in ('month', 'platform', 'asset', 'link', 'link2', 'notes') else v for k, v in zip(hdr, r)}
+        o = {k: str(v).strip() if k in ('month', 'platform', 'asset', 'link', 'link2', 'notes', 'source') else v for k, v in zip(hdr, r)}
         if not o['month'] or not o['platform']:
             continue
         pl = o['platform'].lower()
@@ -58,7 +59,7 @@ def main(values_path, folder):
         m['rows'].append({
             'platform': o['platform'], 'asset': o['asset'], 'link': o.get('link', ''), 'link2': o.get('link2', ''),
             'views': num(o['views']), 'lpv': num(o['lpv']), 'cpl': num(o.get('cpl', '')),
-            'spent': num(o['spent']), 'subs': num(o.get('subs', '')), 'notes': o.get('notes', ''),
+            'spent': num(o['spent']), 'subs': num(o.get('subs', '')), 'notes': o.get('notes', ''), 'source': o.get('source', ''),
         })
     data['insights'] = insights
     data['stats'] = ostats
