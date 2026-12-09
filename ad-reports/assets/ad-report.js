@@ -126,7 +126,7 @@
 
     h += '<section><h2>Month by month</h2><p class="sub">Select a month for the ad-by-ad breakdown.</p><div class="tw"><table><thead><tr><th>Month</th><th class="num">Spent</th><th class="num">Views</th><th class="num">Landing page views</th><th class="num">Cost per LPV</th></tr></thead><tbody>' +
       M.slice().reverse().map(function (m) {
-        return '<tr class="link" data-go="' + m.id + '"><td><a href="#' + m.id + '">' + mName(m.id) + '</a></td><td class="num">' + money(m.t.spent) + '</td><td class="num">' + fmt(m.t.views) + '</td><td class="num">' + (m.t.lpv ? fmt(m.t.lpv) : '—') + '</td><td class="num">' + (m.t.lpv ? cpl(m.t.lpvSpent / m.t.lpv) : '—') + '</td></tr>';
+        return '<tr class="link" data-go="' + m.id + '"><td><a href="#' + m.id + '">' + mName(m.id) + '</a></td><td class="num">' + money(m.t.spent) + '</td><td class="num">' + fmt(m.t.views) + '</td>' + (m.t.lpv ? '<td class="num">' + fmt(m.t.lpv) + '</td><td class="num">' + cpl(m.t.lpvSpent / m.t.lpv) + '</td>' : '<td class="num nr" colspan="2">Not reported</td>') + '</tr>';
       }).join('') + '</tbody></table></div></section>';
     return h;
   }
@@ -134,7 +134,7 @@
   function month(m) {
     var h = '<section style="margin-top:32px"><h2>' + mName(m.id) + '</h2><p class="sub">Every ad that ran this month. Select an ad to open it.</p>';
     (m.notes || []).forEach(function (n) { h += '<p class="mnote">' + esc(n) + '</p>'; });
-    h += '<div class="stats">' + stat('Spent', money(m.t.spent), '', false, true) + stat('Views', fmt(m.t.views), '', false, false, C_VIEWS) + stat('Landing page views', m.t.lpv ? fmt(m.t.lpv) : '—', m.t.lpv ? 'tracked ads' : 'Not tracked this month', false, false, C_LPV) +
+    h += '<div class="stats">' + stat('Spent', money(m.t.spent), '', false, true) + stat('Views', fmt(m.t.views), '', false, false, C_VIEWS) + stat('Landing page views', m.t.lpv ? fmt(m.t.lpv) : '—', m.t.lpv ? 'tracked ads' : 'Not reported this month', false, false, C_LPV) +
       stat('Best cost per LPV', m.t.best ? '<span class="best">' + cpl(m.t.best.c) + '</span>' : '—', m.t.best ? short(m.t.best.asset, 44) : '', false, false, C_CPL) + '</div></section>';
 
     h += '<section>' + platCards(m.rows) + '</section>';
@@ -147,7 +147,7 @@
         if (r.notes) nt.push(r.notes);
         return '<tr><td>' + badge(r) + '</td><td>' + (u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(r.asset) + '</a>' : esc(r.asset)) +
           (u2 ? '<a class="sm" href="' + esc(u2) + '" target="_blank" rel="noopener">Instagram</a>' : '') + (nt.length ? '<div class="rn">' + esc(nt.join(' · ')) + '</div>' : '') + '</td>' +
-          '<td class="num">' + (r.views ? fmt(r.views) : '—') + '</td><td class="num">' + (r.views && r.spent ? cpv(r.spent / r.views) : '—') + '</td><td class="num">' + (r.lpv ? fmt(r.lpv) : '—') + '</td><td class="num">' + (r.lpv && r.c != null ? cpl(r.c) : '—') + '</td><td class="num"><b>' + money(r.spent) + '</b></td></tr>';
+          '<td class="num">' + (r.views ? fmt(r.views) : '—') + '</td><td class="num">' + (r.views && r.spent ? cpv(r.spent / r.views) : '—') + '</td>' + (r.lpv ? '<td class="num">' + fmt(r.lpv) + '</td><td class="num">' + (r.c != null ? cpl(r.c) : '—') + '</td>' : '<td class="num nr" colspan="2">Not reported</td>') + '<td class="num"><b>' + money(r.spent) + '</b></td></tr>';
       }).join('') + '</tbody></table></div></section>';
 
     var A = m.rows.filter(function (r) { return r.lpv; }).sort(function (a, b) { return b.lpv - a.lpv; }).map(function (r) { return { name: r.asset, v: r.lpv, g: r.g }; });
