@@ -312,6 +312,11 @@ function build(data){
       var show=function(p){return p==='All'?allBlock():block(p);};
       if(printing)h2+=tabs.map(show).join('');
       else{if(tabs.length>1)h2+='<div class="t-dseg">'+tabs.map(function(p){return '<button data-dp="'+esc(p)+'" aria-pressed="'+(p===sel)+'">'+(p==='All'?'All Platforms':esc(p))+'</button>';}).join('')+'</div>';h2+=show(sel);}
+      // Setting audience_pending (e.g. "Facebook, Instagram"): accounts under 100 followers, where Meta
+      // shares no audience data yet. A platform drops out of the note on its own once it has audience rows.
+      var pend=String(S.audience_pending||'').split(/\s*(?:,|\band\b|&)\s*/).map(function(x){return x.trim();}).filter(function(x){return x&&plats.indexOf(x)<0;});
+      if(pend.length){var pn=pend.length===1?pend[0]:pend.slice(0,-1).join(', ')+' and '+pend[pend.length-1];
+        h2+='<p class="t-dhint" style="margin-top:14px">'+esc(pn)+' audience will appear here once '+(pend.length===1?'the account reaches':'each account reaches')+' 100 followers. Meta doesn\'t share audience details for smaller accounts.</p>';}
       return h2+'</section>';
     }
     function mix(title,rows,unit,k){rows=byPlatform(rows);var t=rows.reduce(function(a,r){return a+r.value;},0),mx=Math.max.apply(null,rows.map(function(r){return r.value;}).concat([1]));
