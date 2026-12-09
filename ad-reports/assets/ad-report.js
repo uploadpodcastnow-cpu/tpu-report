@@ -108,11 +108,11 @@
       stat('Avg cost per landing page view', T.lpv ? cpl(T.lpvSpent / T.lpv) : '—', 'ads with landing page tracking', true, false, C_CPL, TIP.cpl) + '</div></section>';
 
     if (D.insights && D.insights.length) {
-      h += '<section class="hsec">' + HELP('Where these come from', 'A short summary of what stood out in the numbers in this report.') + '<h2>Key takeaways</h2><p class="sub">What stood out across the campaign.</p><div class="takes">' + D.insights.map(function (i) {
+      h += '<section><h2>Key takeaways' + HELP('Where these come from', 'A short summary of what stood out in the numbers in this report.') + '</h2><p class="sub">What stood out across the campaign.</p><div class="takes">' + D.insights.map(function (i) {
         return '<div class="take"><h3>' + esc(i.title) + '</h3><p>' + esc(i.text) + '</p></div>';
       }).join('') + '</div></section>';
     }
-    h += '<section class="hsec">' + HELP('How these are picked', 'The best result in each category across every month. Cost per landing page view only counts ads that tracked landing page views.') + '<h2>Highlights</h2><p class="sub">Best results across all months.</p><div class="stats">' +
+    h += '<section><h2>Highlights' + HELP('How these are picked', 'The best result in each category across every month. Cost per landing page view only counts ads that tracked landing page views.') + '</h2><p class="sub">Best results across all months.</p><div class="stats">' +
       (best ? stat('Best cost per landing page view', '<span class="best">' + cpl(best.c) + '</span>', short(best.asset, 60) + ' · ' + mName(best.month), false, false, C_CPL, TIP.best) : '') +
       (topV ? stat('Most-viewed ad', fmt(topV.views), short(topV.asset, 60) + ' · ' + mName(topV.month), false, false, C_VIEWS, TIP.top) : '') +
       (bigM ? stat('Biggest month for landing page views', fmt(bigM.t.lpv), mName(bigM.id), false, false, C_LPV, TIP.big) : '') +
@@ -120,9 +120,9 @@
 
     // spend by month, stacked by platform group
     var G = GROUPS, gm = gOf;
-    h += '<section class="hsec">' + HELP('How this is counted', 'Each card adds up every ad on that platform. <b>Views</b> are plays of the ad, <b>cost per view</b> is spend divided by views, and <b>landing page views</b> are visits that came from the ad (tracked on some ads only).') + '<h2>By platform</h2><p class="sub">Totals for each place the ads ran.</p>' + platCards(all) + '</section>';
+    h += '<section><h2>By platform' + HELP('How this is counted', 'Each card adds up every ad on that platform. <b>Views</b> are plays of the ad, <b>cost per view</b> is spend divided by views, and <b>landing page views</b> are visits that came from the ad (tracked on some ads only).') + '</h2><p class="sub">Totals for each place the ads ran.</p>' + platCards(all) + '</section>';
     var mx = Math.max.apply(null, M.map(function (m) { return m.t.spent; })) || 1;
-    h += '<section class="hsec">' + HELP('How to read this', 'Each bar is one month of ad spend, split by platform. Hover a bar to see that month total.') + '<h2>Monthly spend</h2><p class="sub">Where the budget went each month.</p><div class="box"><div class="legend">' +
+    h += '<section><h2>Monthly spend' + HELP('How to read this', 'Each bar is one month of ad spend, split by platform. Hover a bar to see that month total.') + '</h2><p class="sub">Where the budget went each month.</p><div class="box"><div class="legend">' +
       G.map(function (g) { return '<span><i style="background:' + COLOR[g[0]] + '"></i>' + g[1] + '</span>'; }).join('') + '</div><div class="cols">' +
       M.map(function (m) {
         var sum = {}; m.rows.forEach(function (r) { sum[gm(r)] = (sum[gm(r)] || 0) + (r.spent || 0); });
@@ -132,9 +132,9 @@
 
     var top = all.filter(function (r) { return r.views; }).sort(function (a, b) { return b.views - a.views; }).slice(0, 10)
       .map(function (r) { return { name: mShort(r.month) + ' · ' + r.asset, v: r.views, g: r.g }; });
-    h += '<section class="hsec">' + HELP('How these are picked', 'The ten ads with the most views across the campaign. Views are counted by each platform, so a YouTube view and a Meta view are not identical measures.') + '<h2>Top ads by views</h2><p class="sub">The ten most-viewed ads across the campaign.</p><div class="box">' + bars(top, 'views') + '</div></section>';
+    h += '<section><h2>Top ads by views' + HELP('How these are picked', 'The ten ads with the most views across the campaign. Views are counted by each platform, so a YouTube view and a Meta view are not identical measures.') + '</h2><p class="sub">The ten most-viewed ads across the campaign.</p><div class="box">' + bars(top, 'views') + '</div></section>';
 
-    h += '<section class="hsec">' + HELP('How to read this', 'Spend, views and landing page views for each month, newest first. <i>Not reported</i> means that month did not track landing page views. Select a month to see every ad.') + '<h2>Month by month</h2><p class="sub">Select a month for the ad-by-ad breakdown.</p><div class="tw"><table><thead><tr><th>Month</th><th class="num">Spent</th><th class="num">Views</th><th class="num">Landing page views</th><th class="num">Cost per LPV</th></tr></thead><tbody>' +
+    h += '<section><h2>Month by month' + HELP('How to read this', 'Spend, views and landing page views for each month, newest first. <i>Not reported</i> means that month did not track landing page views. Select a month to see every ad.') + '</h2><p class="sub">Select a month for the ad-by-ad breakdown.</p><div class="tw"><table><thead><tr><th>Month</th><th class="num">Spent</th><th class="num">Views</th><th class="num">Landing page views</th><th class="num">Cost per LPV</th></tr></thead><tbody>' +
       M.slice().reverse().map(function (m) {
         return '<tr class="link" data-go="' + m.id + '"><td><a href="#' + m.id + '">' + mName(m.id) + '</a></td><td class="num">' + money(m.t.spent) + '</td><td class="num">' + fmt(m.t.views) + '</td>' + (m.t.lpv ? '<td class="num">' + fmt(m.t.lpv) + '</td><td class="num">' + cpl(m.t.lpvSpent / m.t.lpv) + '</td>' : '<td class="num nr" colspan="2">Not reported</td>') + '</tr>';
       }).join('') + '</tbody></table></div></section>';
@@ -149,7 +149,7 @@
 
     h += '<section>' + platCards(m.rows) + '</section>';
     if (m.stats && m.stats.length) h += '<section>' + extraStats(m.stats, 'three', (function () { var g = {}; m.rows.forEach(function (r) { g[gOf(r)] = 1; }); var k = Object.keys(g); return k.length === 1 ? COLOR[k[0]] : ACC; })()) + '</section>';
-    h += '<section class="hsec">' + HELP('Reading this table', '<ul><li><b>Views:</b> times the ad was watched or played.</li><li><b>Cost / view:</b> spent divided by views.</li><li><b>LPV:</b> landing page views, meaning people who clicked and the page loaded.</li><li><b>Cost / LPV:</b> spent divided by landing page views.</li><li><b>Not reported:</b> that ad did not track landing page views.</li><li><b>Logged as:</b> how the ad was labeled in our tracking sheet.</li></ul>') + '<h2>Ad by ad</h2><p class="sub">Costs and results for each ad.</p><div class="tw"><table><thead><tr><th>Platform</th><th>Ad</th><th class="num">Views</th><th class="num">Cost / view</th><th class="num">LPV</th><th class="num">Cost / LPV</th><th class="num">Spent</th></tr></thead><tbody>' +
+    h += '<section><h2>Ad by ad' + HELP('Reading this table', '<ul><li><b>Views:</b> times the ad was watched or played.</li><li><b>Cost / view:</b> spent divided by views.</li><li><b>LPV:</b> landing page views, meaning people who clicked and the page loaded.</li><li><b>Cost / LPV:</b> spent divided by landing page views.</li><li><b>Not reported:</b> that ad did not track landing page views.</li><li><b>Logged as:</b> how the ad was labeled in our tracking sheet.</li></ul>') + '</h2><p class="sub">Costs and results for each ad.</p><div class="tw"><table><thead><tr><th>Platform</th><th>Ad</th><th class="num">Views</th><th class="num">Cost / view</th><th class="num">LPV</th><th class="num">Cost / LPV</th><th class="num">Spent</th></tr></thead><tbody>' +
       m.rows.map(function (r) {
         var u = safeUrl(r.link), u2 = safeUrl(r.link2);
         var nt = [];
@@ -162,8 +162,8 @@
 
     var A = m.rows.filter(function (r) { return r.lpv; }).sort(function (a, b) { return b.lpv - a.lpv; }).map(function (r) { return { name: r.asset, v: r.lpv, g: r.g }; });
     var B = m.rows.filter(function (r) { return !r.lpv; }).sort(function (a, b) { return (b.views || 0) - (a.views || 0); }).map(function (r) { return { name: r.asset, v: r.views || 0, g: r.g }; });
-    if (A.length) h += '<section class="hsec">' + HELP('How this is counted', 'Visits to the landing page from each ad that had landing page tracking. A longer bar means more visits.') + '<h2>Landing page views by ad</h2><p class="sub">Visits to the landing page from ads with tracking.</p><div class="box">' + bars(A, 'LPV') + '</div></section>';
-    if (B.length) h += '<section class="hsec">' + HELP('How this is counted', 'Ads without landing page tracking, ranked by how many times each was viewed.') + '<h2>Views by ad</h2><p class="sub">These ads report views only (no landing page tracking).</p><div class="box">' + bars(B, 'views') + '</div></section>';
+    if (A.length) h += '<section><h2>Landing page views by ad' + HELP('How this is counted', 'Visits to the landing page from each ad that had landing page tracking. A longer bar means more visits.') + '</h2><p class="sub">Visits to the landing page from ads with tracking.</p><div class="box">' + bars(A, 'LPV') + '</div></section>';
+    if (B.length) h += '<section><h2>Views by ad' + HELP('How this is counted', 'Ads without landing page tracking, ranked by how many times each was viewed.') + '</h2><p class="sub">These ads report views only (no landing page tracking).</p><div class="box">' + bars(B, 'views') + '</div></section>';
     return h;
   }
 
@@ -172,9 +172,11 @@
     function place(e) {
       var w = e.target.closest && e.target.closest('.bphw'); if (!w) return;
       var t = w.querySelector('.bptip'); if (!t) return;
-      t.style.left = ''; t.style.right = '0';
-      var r = t.getBoundingClientRect(), vw = document.documentElement.clientWidth;
-      if (r.left < 8) { t.style.right = 'auto'; t.style.left = '0'; r = t.getBoundingClientRect(); if (r.right > vw - 8) t.style.left = (-(r.right - vw + 8)) + 'px'; }
+      t.style.transform = '';
+      var r = t.getBoundingClientRect(), vw = document.documentElement.clientWidth, dx = 0;
+      if (r.right > vw - 8) dx = vw - 8 - r.right;
+      if (r.left + dx < 8) dx = 8 - r.left;
+      if (dx) t.style.transform = 'translateX(' + dx + 'px)';
     }
   }
   placeTips();
