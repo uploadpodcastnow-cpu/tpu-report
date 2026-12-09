@@ -40,8 +40,8 @@
     return d;
   }
 
-  function stat(label, big, note, acc) {
-    return '<div class="card"><p class="lbl">' + esc(label) + '</p><p class="big' + (acc ? ' acc' : '') + '">' + big + '</p>' + (note ? '<p class="note">' + esc(note) + '</p>' : '') + '</div>';
+  function stat(label, big, note, acc, hero) {
+    return '<div class="card' + (hero ? ' hero' : '') + '"><p class="lbl">' + esc(label) + '</p><p class="big' + (acc ? ' acc' : '') + '">' + big + '</p>' + (note ? '<p class="note">' + esc(note) + '</p>' : '') + '</div>';
   }
   function extraStats(list, cls) {
     if (!list || !list.length) return '';
@@ -74,7 +74,7 @@
 
     var h = '<p class="lede">Over <b>' + n + ' months</b>, <b>' + money(T.spent) + '</b> in paid ads delivered <b>' + fmt(T.views) + ' views</b> and <b>' + fmt(T.lpv) + ' landing page views</b>.</p>';
     h += '<section><div class="stats">' +
-      stat('Total spent', money(T.spent), mShort(first) + ' – ' + mShort(last) + ' ' + last.split('-')[0]) +
+      stat('Total spent', money(T.spent), mShort(first) + ' – ' + mShort(last) + ' ' + last.split('-')[0], false, true) +
       stat('Total views', fmt(T.views), 'YouTube, Meta, Shorts and audio') +
       stat('Landing page views', fmt(T.lpv), 'from ads with landing page tracking') +
       stat('Avg cost per landing page view', T.lpv ? cpl(T.lpvSpent / T.lpv) : '—', 'ads with landing page tracking', true) + '</div></section>';
@@ -116,7 +116,7 @@
   function month(m) {
     var h = '<section style="margin-top:32px"><h2>' + mName(m.id) + '</h2><p class="sub">Every ad that ran this month. Select an ad to open it.</p>';
     (m.notes || []).forEach(function (n) { h += '<p class="mnote">' + esc(n) + '</p>'; });
-    h += '<div class="stats">' + stat('Spent', money(m.t.spent)) + stat('Views', fmt(m.t.views)) + stat('Landing page views', m.t.lpv ? fmt(m.t.lpv) : '—', m.t.lpv ? 'tracked ads' : 'Not tracked this month') +
+    h += '<div class="stats">' + stat('Spent', money(m.t.spent), '', false, true) + stat('Views', fmt(m.t.views)) + stat('Landing page views', m.t.lpv ? fmt(m.t.lpv) : '—', m.t.lpv ? 'tracked ads' : 'Not tracked this month') +
       stat('Best cost per LPV', m.t.best ? '<span class="best">' + cpl(m.t.best.c) + '</span>' : '—', m.t.best ? short(m.t.best.asset, 44) : '') + '</div></section>';
 
     if (m.stats && m.stats.length) h += '<section>' + extraStats(m.stats, 'three') + '</section>';
@@ -160,8 +160,8 @@
   fetch('data.json?v=' + Date.now()).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
     D = prep(d); M = D.months.slice().sort(function (a, b) { return a.id < b.id ? -1 : 1; });
     document.title = D.client + ' · ' + D.title;
-    $('title').textContent = D.client;
-    $('range').textContent = mName(M[0].id).split(' ')[0] + ' – ' + mName(M[M.length - 1].id) + ' · Prepared by ' + D.preparedBy;
+    $('badge').textContent = D.client;
+    $('period').textContent = mShort(M[0].id) + ' – ' + mShort(M[M.length - 1].id) + ' ' + M[M.length - 1].id.split('-')[0];
     $('foot').textContent = 'Prepared by ' + D.preparedBy + (D.dataThrough ? ' · Data through ' + longDate(D.dataThrough) : '') + (D.reportDate ? ' · Updated ' + longDate(D.reportDate) : '');
     state.view = location.hash.slice(1) || 'overview';
     render();
