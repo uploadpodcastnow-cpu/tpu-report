@@ -42,7 +42,7 @@
     return d;
   }
 
-  var ACC = 'var(--acc)';
+  var ACC = 'var(--acc)', C_VIEWS = '#46555E', C_LPV = '#C9A46A', C_CPL = '#7D8261';
   function stat(label, big, note, acc, hero, tc) {
     return '<div class="card' + (hero ? ' hero' : tc ? ' typed' : '') + '"' + (tc && !hero ? ' style="--tc:' + tc + '"' : '') + '><p class="lbl">' + (tc && !hero ? '<span class="dot"></span>' : '') + esc(label) + '</p><p class="big' + (acc ? ' acc' : '') + '">' + big + '</p>' + (note ? '<p class="note">' + esc(note) + '</p>' : '') + '</div>';
   }
@@ -93,9 +93,9 @@
     var h = '<p class="lede">Over <b>' + n + ' months</b>, <b>' + money(T.spent) + '</b> in paid ads delivered <b>' + fmt(T.views) + ' views</b> and <b>' + fmt(T.lpv) + ' landing page views</b>.</p>';
     h += '<section><div class="stats">' +
       stat('Total spent', money(T.spent), mShort(first) + ' – ' + mShort(last) + ' ' + last.split('-')[0], false, true) +
-      stat('Total views', fmt(T.views), 'YouTube, Meta, Shorts and audio', false, false, ACC) +
-      stat('Landing page views', fmt(T.lpv), 'from ads with landing page tracking', false, false, COLOR.meta) +
-      stat('Avg cost per landing page view', T.lpv ? cpl(T.lpvSpent / T.lpv) : '—', 'ads with landing page tracking', true, false, COLOR.meta) + '</div></section>';
+      stat('Total views', fmt(T.views), 'YouTube, Meta, Shorts and audio', false, false, C_VIEWS) +
+      stat('Landing page views', fmt(T.lpv), 'from ads with landing page tracking', false, false, C_LPV) +
+      stat('Avg cost per landing page view', T.lpv ? cpl(T.lpvSpent / T.lpv) : '—', 'ads with landing page tracking', true, false, C_CPL) + '</div></section>';
 
     if (D.insights && D.insights.length) {
       h += '<section><h2>Key takeaways</h2><p class="sub">What stood out across the campaign.</p><div class="takes">' + D.insights.map(function (i) {
@@ -103,9 +103,9 @@
       }).join('') + '</div></section>';
     }
     h += '<section><h2>Highlights</h2><p class="sub">Best results across all months.</p><div class="stats">' +
-      (best ? stat('Best cost per landing page view', '<span class="best">' + cpl(best.c) + '</span>', short(best.asset, 60) + ' · ' + mName(best.month), false, false, COLOR[best.g]) : '') +
-      (topV ? stat('Most-viewed ad', fmt(topV.views), short(topV.asset, 60) + ' · ' + mName(topV.month), false, false, COLOR[topV.g]) : '') +
-      (bigM ? stat('Biggest month for landing page views', fmt(bigM.t.lpv), mName(bigM.id), false, false, ACC) : '') +
+      (best ? stat('Best cost per landing page view', '<span class="best">' + cpl(best.c) + '</span>', short(best.asset, 60) + ' · ' + mName(best.month), false, false, C_CPL) : '') +
+      (topV ? stat('Most-viewed ad', fmt(topV.views), short(topV.asset, 60) + ' · ' + mName(topV.month), false, false, C_VIEWS) : '') +
+      (bigM ? stat('Biggest month for landing page views', fmt(bigM.t.lpv), mName(bigM.id), false, false, C_LPV) : '') +
       (D.stats || []).map(function (x) { return stat(x.label, esc(x.value), x.sub, false, false, /listener|acast/i.test(x.label + ' ' + x.sub) ? COLOR.acast : ACC); }).join('') + '</div></section>';
 
     // spend by month, stacked by platform group
@@ -134,8 +134,8 @@
   function month(m) {
     var h = '<section style="margin-top:32px"><h2>' + mName(m.id) + '</h2><p class="sub">Every ad that ran this month. Select an ad to open it.</p>';
     (m.notes || []).forEach(function (n) { h += '<p class="mnote">' + esc(n) + '</p>'; });
-    h += '<div class="stats">' + stat('Spent', money(m.t.spent), '', false, true) + stat('Views', fmt(m.t.views), '', false, false, ACC) + stat('Landing page views', m.t.lpv ? fmt(m.t.lpv) : '—', m.t.lpv ? 'tracked ads' : 'Not tracked this month', false, false, COLOR.meta) +
-      stat('Best cost per LPV', m.t.best ? '<span class="best">' + cpl(m.t.best.c) + '</span>' : '—', m.t.best ? short(m.t.best.asset, 44) : '', false, false, m.t.best ? COLOR[m.t.best.g] : COLOR.meta) + '</div></section>';
+    h += '<div class="stats">' + stat('Spent', money(m.t.spent), '', false, true) + stat('Views', fmt(m.t.views), '', false, false, C_VIEWS) + stat('Landing page views', m.t.lpv ? fmt(m.t.lpv) : '—', m.t.lpv ? 'tracked ads' : 'Not tracked this month', false, false, C_LPV) +
+      stat('Best cost per LPV', m.t.best ? '<span class="best">' + cpl(m.t.best.c) + '</span>' : '—', m.t.best ? short(m.t.best.asset, 44) : '', false, false, C_CPL) + '</div></section>';
 
     h += '<section>' + platCards(m.rows) + '</section>';
     if (m.stats && m.stats.length) h += '<section>' + extraStats(m.stats, 'three', (function () { var g = {}; m.rows.forEach(function (r) { g[gOf(r)] = 1; }); var k = Object.keys(g); return k.length === 1 ? COLOR[k[0]] : ACC; })()) + '</section>';
