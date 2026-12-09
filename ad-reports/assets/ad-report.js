@@ -124,7 +124,7 @@
     h += '<section><h2>Top ads by views</h2><p class="sub">The ten most-viewed ads across the campaign.</p><div class="box">' + bars(top, 'views') + '</div></section>';
 
     h += '<section><h2>Month by month</h2><p class="sub">Select a month for the ad-by-ad breakdown.</p><div class="tw"><table><thead><tr><th>Month</th><th class="num">Spent</th><th class="num">Views</th><th class="num">Landing page views</th><th class="num">Cost per LPV</th></tr></thead><tbody>' +
-      M.map(function (m) {
+      M.slice().reverse().map(function (m) {
         return '<tr class="link" data-go="' + m.id + '"><td><a href="#' + m.id + '">' + mName(m.id) + '</a></td><td class="num">' + money(m.t.spent) + '</td><td class="num">' + fmt(m.t.views) + '</td><td class="num">' + (m.t.lpv ? fmt(m.t.lpv) : '—') + '</td><td class="num">' + (m.t.lpv ? cpl(m.t.lpvSpent / m.t.lpv) : '—') + '</td></tr>';
       }).join('') + '</tbody></table></div></section>';
     return h;
