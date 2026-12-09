@@ -1,0 +1,543 @@
+{
+ "client": "Ex Skeptic",
+ "title": "Ad Campaign Report",
+ "preparedBy": "The Podcast Upload",
+ "dataThrough": "2026-11-30",
+ "reportDate": "2026-12-09",
+ "months": [
+  {
+   "id": "2026-02",
+   "notes": [
+    "Budget $1,000 · $500 remaining. A YouTube ad planned for February was rejected in review, which is why spend came in under budget."
+   ],
+   "rows": [
+    {
+     "platform": "Acast",
+     "asset": "Audio ad – Ex Skeptic ver ONE",
+     "link": "",
+     "link2": "",
+     "views": 29409,
+     "lpv": null,
+     "cpl": null,
+     "spent": 500,
+     "subs": null,
+     "notes": "24,312 unique listeners · 106% of the delivered-impressions goal · $18.00 CPM"
+    }
+   ]
+  },
+  {
+   "id": "2026-03",
+   "notes": [
+    "Budget $1,500 · $440 remaining."
+   ],
+   "rows": [
+    {
+     "platform": "Meta",
+     "asset": "Nancy Pearcy Reel",
+     "link": "https://www.facebook.com/exskeptic/videos/1308133727798480/",
+     "link2": "",
+     "views": 46489,
+     "lpv": 4096,
+     "cpl": 0.07,
+     "spent": 280,
+     "subs": null,
+     "notes": ""
+    },
+    {
+     "platform": "Meta",
+     "asset": "Announcement Post – Grenville Kent",
+     "link": "https://www.facebook.com/exskeptic/posts/what-happens-when-the-freedom-you-chased-turns-out-to-be-hollowin-this-episode-o/1351894033635638/",
+     "link2": "",
+     "views": 36442,
+     "lpv": 2936,
+     "cpl": 0.17,
+     "spent": 500,
+     "subs": null,
+     "notes": ""
+    },
+    {
+     "platform": "YouTube",
+     "asset": "When Church Didn't Feel Safe (Feb 27 – Mar 7)",
+     "link": "https://www.youtube.com/watch?v=Rq9Y3KHq_3M",
+     "link2": "",
+     "views": 10774,
+     "lpv": null,
+     "cpl": null,
+     "spent": 280,
+     "subs": null,
+     "notes": ""
+    }
+   ]
+  },
+  {
+   "id": "2026-04",
+   "notes": [
+    "Budget $1,440 · $70 over budget."
+   ],
+   "rows": [
+    {
+     "platform": "Meta",
+     "asset": "Dr. Stephen Iacoboni – humanism post (Apr 8)",
+     "link": "https://www.facebook.com/reel/1576829737006550",
+     "link2": "",
+     "views": 30904,
+     "lpv": 2053,
+     "cpl": 0.14,
+     "spent": 280,
+     "subs": null,
+     "notes": ""
+    },
+    {
+     "platform": "Meta",
+     "asset": "Announcement Post – Luke Thornton (Apr 27)",
+     "link": "https://www.instagram.com/p/DXhMppXCLsm/",
+     "link2": "",
+     "views": 33463,
+     "lpv": 2421,
+     "cpl": 0.17,
+     "spent": 420,
+     "subs": null,
+     "notes": ""
+    },
+    {
+     "platform": "Meta",
+     "asset": "Quote Graphic – Chris Wright (Apr 27)",
+     "link": "https://www.facebook.com/exskeptic/videos/1269500938622257/",
+     "link2": "",
+     "views": 21292,
+     "lpv": null,
+     "cpl": null,
+     "spent": 350,
+     "subs": null,
+     "notes": ""
+    },
+    {
+     "platform": "Meta",
+     "asset": "Molly Worthen – announcement post (Apr 27)",
+     "link": "https://www.facebook.com/share/p/1BFnYSy4Th/",
+     "link2": "",
+     "views": 15994,
+     "lpv": 1280,
+     "cpl": 0.12,
+     "spent": 160,
+     "subs": null,
+     "notes": ""
+    },
+    {
+     "platform": "YouTube",
+     "asset": "He Thought Christianity Would Ruin His Life – Ep. 141 (Mar 31–Apr 6)",
+     "link": "https://www.youtube.com/watch?v=sAQgU_Lmy7A",
+     "link2": "",
+     "views": 10717,
+     "lpv": null,
+     "cpl": null,
+     "spent": 300,
+     "subs": null,
+     "notes": ""
+    }
+   ]
+  },
+  {
+   "id": "2026-05",
+   "notes": [],
+   "rows": [
+    {
+     "platform": "YouTube",
+     "asset": "Ep. 142 – A Skeptic Reconsiders God: Chris Wright's Story (Apr 29–May 4)",
+     "link": "https://www.youtube.com/watch?v=r7LgfYCeRAU&t=2s",
+     "link2": "",
+     "views": 7000,
+     "lpv": null,
+     "cpl": null,
+     "spent": 220,
+     "subs": null,
+     "notes": ""
+    },
+    {
+     "platform": "Meta",
+     "asset": "Ep. 145 – Announcement Post (May 27–31)",
+     "link": "https://www.facebook.com/exskeptic/posts/pfbid0qBb3ki1DwjSDz5tyoLpZsKTZL39sXefbasvECTZGURbqYFme88JhprYTh1ae7tcVl",
+     "link2": "",
+     "views": 14338,
+     "lpv": 1427,
+     "cpl": 0.14,
+     "spent": 200,
+     "subs": null,
+     "notes": ""
+    },
+    {
+     "platform": "Meta",
+     "asset": "Ep. 144 – Announcement Post (May 27–31)",
+     "link": "https://www.facebook.com/exskeptic/posts/pfbid02y8TFik5zERmDRpWyQ6ceYCH53eRhNso4Dy3SCNbThhpviMikU7nXr6puHV3FEqeil",
+     "link2": "",
+     "views": 21088,
+     "lpv": 1016,
+     "cpl": 0.2,
+     "spent": 200,
+     "subs": null,
+     "notes": ""
+    },
+    {
+     "platform": "Instagram",
+     "asset": "Ep. 144 – Announcement Post (May 27–31)",
+     "link": "https://www.instagram.com/p/DYFPlYZDPn6",
+     "link2": "",
+     "views": 15165,
+     "lpv": 1475,
+     "cpl": 0.13,
+     "spent": 200,
+     "subs": null,
+     "notes": ""
+    },
+    {
+     "platform": "Instagram",
+     "asset": "Ep. 145 – Announcement Post (May 27–31)",
+     "link": "https://www.instagram.com/p/DYpS0QeAZ0w",
+     "link2": "",
+     "views": 15709,
+     "lpv": 961,
+     "cpl": 0.16,
+     "spent": 160,
+     "subs": null,
+     "notes": ""
+    }
+   ]
+  },
+  {
+   "id": "2026-06",
+   "notes": [],
+   "rows": [
+    {
+     "platform": "Meta + Instagram",
+     "asset": "Ep. 146 – Life without God: Anh Le's Story (Jun 25–30)",
+     "link": "https://fb.watch/HZhY-Y1sUW/",
+     "link2": "https://www.instagram.com/reels/DZdVkFXt_Sp/",
+     "views": 21618,
+     "lpv": 1995,
+     "cpl": 0.12,
+     "spent": 300,
+     "subs": null,
+     "notes": ""
+    },
+    {
+     "platform": "Meta + Instagram",
+     "asset": "Ep. 147 – Rejecting God: Mark Haville's Story (Jun 25–30)",
+     "link": "https://fb.watch/HZiSyPQnRR/",
+     "link2": "https://www.instagram.com/reels/DaBbgRPjTVW/",
+     "views": 30339,
+     "lpv": 1735,
+     "cpl": 0.17,
+     "spent": 300,
+     "subs": null,
+     "notes": ""
+    },
+    {
+     "platform": "Meta + Instagram",
+     "asset": "Ep. 145 – Life and Death: Jeremy Gronau's Story (Jun 25–30)",
+     "link": "https://fb.watch/HZjsrcTq5B/",
+     "link2": "https://www.instagram.com/reels/DZIul0ipRC-/",
+     "views": 31524,
+     "lpv": 2417,
+     "cpl": 0.12,
+     "spent": 300,
+     "subs": null,
+     "notes": ""
+    }
+   ]
+  },
+  {
+   "id": "2026-07",
+   "notes": [],
+   "rows": [
+    {
+     "platform": "Meta + Insta",
+     "asset": "Ep. 148 – Breaking the Cycle of Disbelief: Rich Robison's Story – Reel (Jul 29–31)",
+     "link": "https://fb.watch/IFXL67nt2M/",
+     "link2": "",
+     "views": 32532,
+     "lpv": 4966,
+     "cpl": 0.06,
+     "spent": 300,
+     "subs": null,
+     "notes": ""
+    },
+    {
+     "platform": "Meta + Insta",
+     "asset": "Ep. 149 – Looking for a Better Life: Ellie Long's Story – Reel (Jul 29–31)",
+     "link": "https://fb.watch/IFXJK_UKGl/",
+     "link2": "",
+     "views": 26689,
+     "lpv": 3427,
+     "cpl": 0.09,
+     "spent": 300,
+     "subs": null,
+     "notes": ""
+    },
+    {
+     "platform": "YouTube",
+     "asset": "Ep. 148 – Breaking the Cycle of Disbelief: Rich Robison's Story – YouTube ad (Jul 27–31)",
+     "link": "https://youtu.be/viCv_o-hNz8",
+     "link2": "",
+     "views": 3458,
+     "lpv": 1412,
+     "cpl": 0.07,
+     "spent": 100,
+     "subs": null,
+     "notes": ""
+    },
+    {
+     "platform": "YouTube",
+     "asset": "Ep. 149 – Looking for a Better Life: Ellie Long's Story – YouTube ad (Jul 27–31)",
+     "link": "https://youtu.be/K9bAs2-wtHs",
+     "link2": "",
+     "views": 3476,
+     "lpv": 1322,
+     "cpl": 0.08,
+     "spent": 100,
+     "subs": null,
+     "notes": ""
+    },
+    {
+     "platform": "Shorts",
+     "asset": "Ep. 148 – Breaking the Cycle of Disbelief: Rich Robison's Story – Boosted Short (Jul 29–31)",
+     "link": "https://www.youtube.com/shorts/7hhNR3ZripY",
+     "link2": "",
+     "views": 2272,
+     "lpv": 314,
+     "cpl": 0.32,
+     "spent": 100,
+     "subs": null,
+     "notes": ""
+    },
+    {
+     "platform": "Shorts",
+     "asset": "Ep. 149 – Looking for a Better Life: Ellie Long's Story – Boosted Short (Jul 29–31)",
+     "link": "https://www.youtube.com/shorts/fPBHskuUpWc",
+     "link2": "",
+     "views": 1989,
+     "lpv": 237,
+     "cpl": 0.42,
+     "spent": 100,
+     "subs": null,
+     "notes": ""
+    }
+   ]
+  },
+  {
+   "id": "2026-08",
+   "notes": [],
+   "rows": [
+    {
+     "platform": "Meta",
+     "asset": "Ep. 151 – Shayla Perez – Reel (Aug 27)",
+     "link": "https://www.facebook.com/reel/1048036804689948",
+     "link2": "",
+     "views": 42475,
+     "lpv": 7394,
+     "cpl": 0.05,
+     "spent": 350,
+     "subs": null,
+     "notes": ""
+    },
+    {
+     "platform": "YouTube",
+     "asset": "Ep. 117 – Believing is Seeing: Dr. Michael Guillen's Story (Aug 27) · SPrizzy",
+     "link": "https://youtu.be/UWW3JbYZSQI",
+     "link2": "",
+     "views": 9600,
+     "lpv": null,
+     "cpl": null,
+     "spent": 200,
+     "subs": null,
+     "notes": ""
+    },
+    {
+     "platform": "YouTube",
+     "asset": "Ep. 101 – Making Sense of Science and Faith: Dr. Sharon Dirckx's Story (Aug 27) · Direct",
+     "link": "https://www.youtube.com/watch?v=YC2WR7FggqI&t=8s",
+     "link2": "",
+     "views": 1134,
+     "lpv": null,
+     "cpl": null,
+     "spent": 200,
+     "subs": null,
+     "notes": ""
+    },
+    {
+     "platform": "YouTube",
+     "asset": "Ep. 122 – Reasoning Requires Faith: Jeffrey Geibel's Story (Aug 31–Sept 3) · Direct",
+     "link": "https://www.youtube.com/watch?v=8A59SB7ug0c",
+     "link2": "",
+     "views": 14387,
+     "lpv": null,
+     "cpl": null,
+     "spent": 250,
+     "subs": null,
+     "notes": ""
+    }
+   ]
+  },
+  {
+   "id": "2026-09",
+   "notes": [],
+   "rows": [
+    {
+     "platform": "YouTube",
+     "asset": "He Cursed God then Encountered Him – Paul Snyder's Story | Ep. 153 (Sept 24–30) · YT Direct",
+     "link": "https://youtu.be/6Btd2GJpCf4",
+     "link2": "",
+     "views": 24740,
+     "lpv": null,
+     "cpl": null,
+     "spent": 300,
+     "subs": null,
+     "notes": ""
+    },
+    {
+     "platform": "Meta",
+     "asset": "Ep. 153 – Paul Snyder Reel (Sept 24–30)",
+     "link": "https://www.facebook.com/reel/2972181756451831",
+     "link2": "",
+     "views": 27924,
+     "lpv": 1729,
+     "cpl": 0.17,
+     "spent": 300,
+     "subs": null,
+     "notes": ""
+    },
+    {
+     "platform": "YouTube",
+     "asset": "From Richard Dawkins to God: Dr. Brian Miller's Journey | Ep. 154 (Sept 28–Oct 1) · YT Direct",
+     "link": "https://www.youtube.com/watch?v=Mdp1YznvZ5s",
+     "link2": "",
+     "views": 62757,
+     "lpv": null,
+     "cpl": null,
+     "spent": 300,
+     "subs": null,
+     "notes": ""
+    },
+    {
+     "platform": "Shorts",
+     "asset": "Ep. 141 – Short (Sept 28–Oct 2) · YT Direct Short",
+     "link": "https://youtube.com/shorts/nw63jvDBE7o",
+     "link2": "",
+     "views": 3057,
+     "lpv": null,
+     "cpl": null,
+     "spent": 100,
+     "subs": null,
+     "notes": ""
+    }
+   ]
+  },
+  {
+   "id": "2026-10",
+   "notes": [],
+   "rows": [
+    {
+     "platform": "Meta",
+     "asset": "Ep. 156 – Reel (Oct 27–31)",
+     "link": "https://youtube.com/shorts/Kf4cFnIUrro?feature=share",
+     "link2": "",
+     "views": 31694,
+     "lpv": 2193,
+     "cpl": 0.11,
+     "spent": 240,
+     "subs": null,
+     "notes": ""
+    },
+    {
+     "platform": "Meta",
+     "asset": "Ep. 155 – Reel (Oct 27–31)",
+     "link": "https://youtube.com/shorts/4mTmIIOMf9g?feature=share",
+     "link2": "",
+     "views": 31569,
+     "lpv": 1044,
+     "cpl": 0.23,
+     "spent": 240,
+     "subs": null,
+     "notes": ""
+    },
+    {
+     "platform": "YouTube",
+     "asset": "Ep. 156 – YouTube Direct (Oct 26–Nov 2)",
+     "link": "https://youtu.be/na4dnU3O2hY",
+     "link2": "",
+     "views": 6498,
+     "lpv": null,
+     "cpl": null,
+     "spent": 250,
+     "subs": null,
+     "notes": ""
+    },
+    {
+     "platform": "Shorts",
+     "asset": "Ep. 155 – Short (Oct 26–Nov 2)",
+     "link": "https://youtu.be/I71rP-vhOTQ",
+     "link2": "",
+     "views": 895,
+     "lpv": null,
+     "cpl": null,
+     "spent": 250,
+     "subs": 509,
+     "notes": ""
+    }
+   ]
+  },
+  {
+   "id": "2026-11",
+   "notes": [],
+   "rows": [
+    {
+     "platform": "Meta",
+     "asset": "Ep. 157 – Reel (Nov 24–Dec 3)",
+     "link": "https://youtu.be/MnKulbKtrao",
+     "link2": "",
+     "views": 41974,
+     "lpv": 15629,
+     "cpl": 0.01,
+     "spent": 225,
+     "subs": null,
+     "notes": ""
+    },
+    {
+     "platform": "Meta",
+     "asset": "Ep. 158 – Facebook core ad (Nov 24–Dec 1)",
+     "link": "https://youtu.be/bxSNbp-A1Tw",
+     "link2": "",
+     "views": 44353,
+     "lpv": 9569,
+     "cpl": 0.03,
+     "spent": 280,
+     "subs": null,
+     "notes": ""
+    },
+    {
+     "platform": "YouTube",
+     "asset": "Ep. 157 – YouTube Direct (Nov 24–Dec 8)",
+     "link": "https://youtu.be/MnKulbKtrao",
+     "link2": "",
+     "views": null,
+     "lpv": null,
+     "cpl": null,
+     "spent": 245,
+     "subs": null,
+     "notes": "Final numbers pending: this ad ran through Dec 8"
+    },
+    {
+     "platform": "Shorts",
+     "asset": "Ep. 158 – Short (Nov 24–Dec 1)",
+     "link": "https://youtube.com/shorts/_crwXcrGTRw?feature=share",
+     "link2": "",
+     "views": 22043,
+     "lpv": null,
+     "cpl": null,
+     "spent": 250,
+     "subs": null,
+     "notes": ""
+    }
+   ]
+  }
+ ]
+}
