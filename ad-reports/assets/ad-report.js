@@ -22,7 +22,9 @@
     if (p.indexOf('insta') > -1 && p.indexOf('meta') < 0) return 'insta';
     return 'meta';
   }
-  var COLOR = { meta: 'var(--c-meta)', insta: 'var(--c-insta)', yt: 'var(--c-yt)', shorts: 'var(--c-short)', acast: 'var(--c-acast)' };
+  var COLOR = { meta: 'var(--c-meta)', insta: 'var(--c-meta)', yt: 'var(--c-yt)', shorts: 'var(--c-short)', acast: 'var(--c-acast)' };
+  var GROUPS = [['meta', 'Meta / Instagram'], ['yt', 'YouTube & Shorts'], ['acast', 'Acast audio']];
+  var gOf = function (r) { return r.g === 'insta' ? 'meta' : r.g === 'shorts' ? 'yt' : r.g; };
   var rowCpl = function (r) { return r.cpl != null ? r.cpl : (r.lpv && r.spent ? r.spent / r.lpv : null); };
 
   var D, M, state = { view: 'overview' };
@@ -46,6 +48,21 @@
   function extraStats(list, cls) {
     if (!list || !list.length) return '';
     return '<div class="stats ' + (cls || '') + '">' + list.map(function (x) { return stat(x.label, esc(x.value), x.sub); }).join('') + '</div>';
+  }
+  function platCards(rows) {
+    var out = GROUPS.map(function (g) {
+      var R = rows.filter(function (r) { return gOf(r) === g[0]; });
+      if (!R.length) return '';
+      var sp = 0, vw = 0, vwSp = 0, lp = 0, lpSp = 0;
+      R.forEach(function (r) { sp += r.spent || 0; if (r.views) { vw += r.views; vwSp += r.spent || 0; } if (r.lpv) { lp += r.lpv; lpSp += r.spent || 0; } });
+      var lines = [];
+      if (vw) lines.push(['Views', fmt(vw)]);
+      if (lp) lines.push(['Landing page views', fmt(lp)], ['Cost per landing page view', cpl(lpSp / lp)]);
+      else if (vw) lines.push(['Cost per view', cpv(vwSp / vw)]);
+      return '<div class="card typed" style="--tc:' + COLOR[g[0]] + '"><p class="lbl"><span class="dot"></span>' + g[1] + '</p><p class="big">' + money(sp) + '</p><p class="note">spent on ' + R.length + (R.length === 1 ? ' ad' : ' ads') + '</p>' +
+        '<dl class="kv">' + lines.map(function (l) { return '<dt>' + l[0] + '</dt><dd>' + l[1] + '</dd>'; }).join('') + '</dl></div>';
+    }).join('');
+    return out ? '<div class="stats three">' + out + '</div>' : '';
   }
   function badge(r) { return '<span class="pb ' + r.g + '">' + esc(r.platform) + '</span>'; }
   function short(s, n) { s = String(s || ''); return s.length > n ? s.slice(0, n - 1).trim() + '…' : s; }
@@ -91,8 +108,8 @@
       (D.stats || []).map(function (x) { return stat(x.label, esc(x.value), x.sub); }).join('') + '</div></section>';
 
     // spend by month, stacked by platform group
-    var G = [['meta', 'Meta / Instagram'], ['yt', 'YouTube & Shorts'], ['acast', 'Acast audio']];
-    var gm = function (r) { return r.g === 'insta' ? 'meta' : r.g === 'shorts' ? 'yt' : r.g; };
+    var G = GROUPS, gm = gOf;
+    h += '<section><h2>By platform</h2><p class="sub">Totals for each place the ads ran.</p>' + platCards(all) + '</section>';
     var mx = Math.max.apply(null, M.map(function (m) { return m.t.spent; })) || 1;
     h += '<section><h2>Monthly spend</h2><p class="sub">Where the budget went each month.</p><div class="box"><div class="legend">' +
       G.map(function (g) { return '<span><i style="background:' + COLOR[g[0]] + '"></i>' + g[1] + '</span>'; }).join('') + '</div><div class="cols">' +
@@ -119,6 +136,7 @@
     h += '<div class="stats">' + stat('Spent', money(m.t.spent), '', false, true) + stat('Views', fmt(m.t.views)) + stat('Landing page views', m.t.lpv ? fmt(m.t.lpv) : '—', m.t.lpv ? 'tracked ads' : 'Not tracked this month') +
       stat('Best cost per LPV', m.t.best ? '<span class="best">' + cpl(m.t.best.c) + '</span>' : '—', m.t.best ? short(m.t.best.asset, 44) : '') + '</div></section>';
 
+    h += '<section>' + platCards(m.rows) + '</section>';
     if (m.stats && m.stats.length) h += '<section>' + extraStats(m.stats, 'three') + '</section>';
     h += '<section><div class="tw"><table><thead><tr><th>Platform</th><th>Ad</th><th class="num">Views</th><th class="num">Cost / view</th><th class="num">LPV</th><th class="num">Cost / LPV</th><th class="num">Spent</th></tr></thead><tbody>' +
       m.rows.map(function (r) {
@@ -145,8 +163,27 @@
       return '<button class="chip" type="button" data-go="' + c[0] + '" aria-pressed="' + (c[0] === v) + '">' + c[1] + '</button>';
     }).join('');
     $('views').innerHTML = m ? month(m) : overview();
+    printBar();
+    $('period').textContent = m ? mName(m.id) : mShort(M[0].id) + ' – ' + mShort(M[M.length - 1].id) + ' ' + M[M.length - 1].id.split('-')[0];
   }
 
+  var ICP = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg>';
+  function printBar() {
+    $('printBtns').innerHTML = '<button class="tool" type="button" data-print="page">' + ICP + (state.view === 'overview' ? 'This page' : 'This month') + '</button><button class="tool" type="button" data-print="all">' + ICP + 'Every month</button>';
+  }
+  function doPrint(kind) {
+    if (kind === 'all') {
+      $('print').innerHTML = overview() + M.map(function (m) { return '<div class="pg">' + month(m) + '</div>'; }).join('');
+      document.body.classList.add('print-all');
+      var done = function () { document.body.classList.remove('print-all'); $('print').innerHTML = ''; window.removeEventListener('afterprint', done); };
+      window.addEventListener('afterprint', done);
+    }
+    window.print();
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-print]') : null;
+    if (b) doPrint(b.getAttribute('data-print'));
+  });
   function go(v) { state.view = v; try { history.replaceState(null, '', '#' + v); } catch (e) { location.hash = v; } render(); window.scrollTo(0, 0); }
 
   document.addEventListener('click', function (e) {

@@ -2,7 +2,7 @@
    IDEA: monthly paid-ad results the client flips through by month
    COLOUR and TYPE: white page, ink #1C1C1A, cream cards #F5F3EE, slate badge #46555E, client accent set per report, Poppins */
 :root{color-scheme:light;--ink:#1C1C1A;--mut:#6B6B66;--line:#E7E4DC;--card:#F7F5F0;--acc:#87AFC4;--badge:#000;--pos:#2E7D4F;
- --c-meta:#87AFC4;--c-insta:#46555E;--c-yt:#B3412E;--c-short:#C9A46A;--c-acast:#7D8261}
+ --c-meta:#519FD1;--c-insta:#519FD1;--c-yt:#B78F36;--c-short:#D3B976;--c-acast:#22B447}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 Poppins,"Segoe UI",Helvetica,Arial,sans-serif;overflow-x:clip}
 .wrap{max-width:1040px;margin:0 auto;padding:28px 22px 36px}
@@ -70,7 +70,7 @@ td a{text-decoration:underline;text-decoration-color:var(--acc);text-decoration-
 td a:hover{color:var(--acc)}
 td a.sm{font-size:12.5px;margin-left:8px;text-decoration-thickness:1px}
 .rn{font-size:12.5px;color:var(--mut);margin-top:3px}
-.pb{display:inline-block;color:#fff;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:3px 8px;border-radius:5px;white-space:nowrap}
+.pb{display:inline-block;color:var(--ink);font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:3px 8px;border-radius:5px;white-space:nowrap}
 .pb.meta{background:var(--c-meta);color:var(--ink)}.pb.insta{background:var(--c-insta)}.pb.yt{background:var(--c-yt)}.pb.shorts{background:var(--c-short);color:#1C1C1A}.pb.acast{background:var(--c-acast)}
 tr.link{cursor:pointer}tr.link:hover td{background:#faf9f6}
 .best{color:var(--pos);font-weight:800}
@@ -82,3 +82,28 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-si
 .take{background:#fafcfd;background:color-mix(in srgb,var(--acc) 5%,#fff);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:10px;padding:16px 20px}
 .take h3{font-size:14.5px;font-weight:700;margin:0 0 2px}
 .take p{font-size:14.5px;line-height:1.55;margin:0}
+
+/* content-type cards, same as the Podcast Impact Report */
+.card.typed{border-top:5px solid var(--tc);background:#fafafa;background:color-mix(in srgb,var(--tc) 7%,#fff)}
+.card.typed .lbl{color:var(--tc);filter:brightness(.85)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px;vertical-align:-1px;background:var(--tc)}
+.kv{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin:12px 0 0;font-size:13px}
+.kv dt{color:var(--mut)}.kv dd{margin:0;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.tool{display:inline-flex;align-items:center;gap:6px;font:400 12.5px Poppins,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 11px;cursor:pointer}
+.tool:hover{border-color:var(--acc)}
+#print{display:none}
+@page{margin:12mm}
+@media print{
+ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .wrap{max-width:none;padding:0;zoom:.8}
+ .panel,.chips{display:none!important}
+ section{margin-top:18px}
+ .card,.take,.mnote,tr,.box,.hd{break-inside:avoid;page-break-inside:avoid}
+ h2,.sub{break-after:avoid;page-break-after:avoid}
+ .stats{grid-template-columns:repeat(4,minmax(0,1fr))}.stats.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .tw{overflow:visible}
+ .lede{font-size:15px}
+ body.print-all #views{display:none}
+ body.print-all #print{display:block}
+ .pg{break-before:page;page-break-before:always}
+}

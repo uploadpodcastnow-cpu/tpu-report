@@ -18,6 +18,10 @@ Google Sheet "Ex Skeptic Ad spend", tab **Report Data** (one row per ad, all mon
 columns `month, platform, asset, link, link2, views, lpv, cpl, spent, subs, notes`.
 Add each new month's ads as new rows (month as text, like `2026-12`). Leave `cpl` blank to have the page work it out.
 A row with platform `Month note` puts a note under that month's heading.
+Other special row types (all in the same tab):
+- `Insight` (month `all`): `asset` = takeaway title, `notes` = takeaway text. Shows under Key takeaways on the Overview.
+- `Overview stat` (month `all`): `asset` = label, `notes` = `value | small text`. Extra card in the Overview highlights.
+- `Month stat` (month `2026-02` etc.): same format, extra card at the top of that month.
 
 ## Monthly update
 
