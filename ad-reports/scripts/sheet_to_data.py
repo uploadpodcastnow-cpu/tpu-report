@@ -8,6 +8,9 @@ either the bare list or {"values": [...]}). Row 1 is the header:
 month, platform, asset, link, link2, views, lpv, cpl, spent, subs, notes
 - month is YYYY-MM. platform is Meta, Instagram, Meta + Instagram, YouTube, Shorts or Acast.
 - A row whose platform is "Month note" adds a note under that month's heading (text in the notes column).
+- Platform "Insight" (month: all): asset = takeaway title, notes = takeaway text. Shown under Key takeaways on the Overview.
+- Platform "Overview stat" (month: all): asset = label, notes = "value | small text". Extra card in the Overview highlights.
+- Platform "Month stat" (month: YYYY-MM): asset = label, notes = "value | small text". Extra card at the top of that month.
 - cpl is optional: leave it blank and the page works it out from spent / lpv.
 Settings such as client name and preparedBy are kept from the existing data.json.
 """
@@ -31,12 +34,23 @@ def main(values_path, folder):
     path = pathlib.Path(folder) / 'data.json'
     data = json.load(open(path, encoding='utf-8'))
     months = {}
+    insights, ostats, mstats = [], [], {}
+    def vs(t):
+        a, _, b = t.partition('|')
+        return a.strip(), b.strip()
     for r in rows[1:]:
         r = list(r) + [''] * (len(hdr) - len(r))
         o = {k: str(v).strip() if k in ('month', 'platform', 'asset', 'link', 'link2', 'notes') else v for k, v in zip(hdr, r)}
         if not o['month'] or not o['platform']:
             continue
+        pl = o['platform'].lower()
+        if pl == 'insight':
+            insights.append({'title': o['asset'], 'text': o.get('notes', '')}); continue
+        if pl == 'overview stat':
+            v, sub = vs(o.get('notes', '')); ostats.append({'label': o['asset'], 'value': v, 'sub': sub}); continue
         m = months.setdefault(o['month'], {'id': o['month'], 'notes': [], 'rows': []})
+        if pl == 'month stat':
+            v, sub = vs(o.get('notes', '')); m.setdefault('stats', []).append({'label': o['asset'], 'value': v, 'sub': sub}); continue
         if o['platform'].lower() == 'month note':
             if o.get('notes'):
                 m['notes'].append(o['notes'])
@@ -46,6 +60,8 @@ def main(values_path, folder):
             'views': num(o['views']), 'lpv': num(o['lpv']), 'cpl': num(o.get('cpl', '')),
             'spent': num(o['spent']), 'subs': num(o.get('subs', '')), 'notes': o.get('notes', ''),
         })
+    data['insights'] = insights
+    data['stats'] = ostats
     data['months'] = [months[k] for k in sorted(months)]
     last = data['months'][-1]['id']
     y, mo = map(int, last.split('-'))

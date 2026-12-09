@@ -23,6 +23,23 @@
      "subs": null,
      "notes": "24,312 unique listeners · 106% of the delivered-impressions goal · $18.00 CPM"
     }
+   ],
+   "stats": [
+    {
+     "label": "Delivered impressions",
+     "value": "29,409",
+     "sub": "106% of 27,778 goal"
+    },
+    {
+     "label": "Unique listeners",
+     "value": "24,312",
+     "sub": "1.21 avg impressions per listener"
+    },
+    {
+     "label": "CPM",
+     "value": "$18.00",
+     "sub": "Full $500 budget spent"
+    }
    ]
   },
   {
@@ -483,6 +500,13 @@
      "subs": 509,
      "notes": ""
     }
+   ],
+   "stats": [
+    {
+     "label": "New YouTube subscribers",
+     "value": "509",
+     "sub": "$0.49 per subscriber · Ep. 155 Short"
+    }
    ]
   },
   {
@@ -538,6 +562,31 @@
      "notes": ""
     }
    ]
+  }
+ ],
+ "insights": [
+  {
+   "title": "Best performer overall",
+   "text": "November's Ep. 157 Meta Reel drove 15,629 landing page views at about $0.01 per view, the lowest cost of the entire campaign and well below the previous best of $0.05 (Shayla Perez Reel, August). The Ep. 158 Facebook core ad also came in at $0.03 per landing page view."
+  },
+  {
+   "title": "Trend",
+   "text": "November delivered 25,198 landing page views on $505 of Meta spend, the biggest month of the campaign. Cost per landing page view fell from $0.11–$0.23 in October to $0.01–$0.03. Earlier months ranged roughly $0.05–$0.23 on Meta, with boosted Shorts at $0.32–$0.42 per landing page view in July."
+  },
+  {
+   "title": "YouTube reach",
+   "text": "September's Ep. 154 YouTube ad is the highest-viewed single ad of the campaign at 62,757 views for $300, about $0.005 per view. The Ep. 158 Short added 22,043 views for $250 in November."
+  },
+  {
+   "title": "New metric: subscribers",
+   "text": "The Ep. 155 Short generated 509 new YouTube subscribers in October at $0.49 per subscriber, a new efficiency metric worth tracking."
+  }
+ ],
+ "stats": [
+  {
+   "label": "Unique listeners",
+   "value": "24,312",
+   "sub": "Acast audio ad (Feb)"
   }
  ]
 }

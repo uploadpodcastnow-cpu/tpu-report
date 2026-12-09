@@ -8,6 +8,7 @@
   var fmt = function (n) { return n == null || isNaN(n) ? '—' : Math.round(n).toLocaleString('en-US'); };
   var money = function (n) { return n == null || isNaN(n) ? '—' : '$' + Math.round(n).toLocaleString('en-US'); };
   var cpl = function (n) { return n == null || isNaN(n) ? '—' : '$' + n.toFixed(2); };
+  var cpv = function (n) { return n == null || isNaN(n) ? '—' : '$' + (n < 0.1 ? n.toFixed(3) : n.toFixed(2)); };
   var mName = function (id) { var p = id.split('-'); return MONTHS[+p[1] - 1] + ' ' + p[0]; };
   var mShort = function (id) { return MONTHS[+id.split('-')[1] - 1].slice(0, 3); };
   var safeUrl = function (u) { return /^https?:\/\//i.test(u || '') ? u : ''; };
@@ -42,6 +43,10 @@
   function stat(label, big, note, acc) {
     return '<div class="card"><p class="lbl">' + esc(label) + '</p><p class="big' + (acc ? ' acc' : '') + '">' + big + '</p>' + (note ? '<p class="note">' + esc(note) + '</p>' : '') + '</div>';
   }
+  function extraStats(list, cls) {
+    if (!list || !list.length) return '';
+    return '<div class="stats ' + (cls || '') + '">' + list.map(function (x) { return stat(x.label, esc(x.value), x.sub); }).join('') + '</div>';
+  }
   function badge(r) { return '<span class="pb ' + r.g + '">' + esc(r.platform) + '</span>'; }
   function short(s, n) { s = String(s || ''); return s.length > n ? s.slice(0, n - 1).trim() + '…' : s; }
 
@@ -74,10 +79,16 @@
       stat('Landing page views', fmt(T.lpv), 'from ads with landing page tracking') +
       stat('Avg cost per landing page view', T.lpv ? cpl(T.lpvSpent / T.lpv) : '—', 'ads with landing page tracking', true) + '</div></section>';
 
-    h += '<section><h2>Highlights</h2><p class="sub">Updated automatically from the data each month.</p><div class="stats three">' +
+    if (D.insights && D.insights.length) {
+      h += '<section><h2>Key takeaways</h2><p class="sub">What stood out across the campaign.</p><div class="takes">' + D.insights.map(function (i) {
+        return '<div class="take"><h3>' + esc(i.title) + '</h3><p>' + esc(i.text) + '</p></div>';
+      }).join('') + '</div></section>';
+    }
+    h += '<section><h2>Highlights</h2><p class="sub">Best results across all months.</p><div class="stats">' +
       (best ? stat('Best cost per landing page view', '<span class="best">' + cpl(best.c) + '</span>', short(best.asset, 60) + ' · ' + mName(best.month)) : '') +
       (topV ? stat('Most-viewed ad', fmt(topV.views), short(topV.asset, 60) + ' · ' + mName(topV.month)) : '') +
-      (bigM ? stat('Biggest month for landing page views', fmt(bigM.t.lpv), mName(bigM.id)) : '') + '</div></section>';
+      (bigM ? stat('Biggest month for landing page views', fmt(bigM.t.lpv), mName(bigM.id)) : '') +
+      (D.stats || []).map(function (x) { return stat(x.label, esc(x.value), x.sub); }).join('') + '</div></section>';
 
     // spend by month, stacked by platform group
     var G = [['meta', 'Meta / Instagram'], ['yt', 'YouTube & Shorts'], ['acast', 'Acast audio']];
@@ -108,7 +119,8 @@
     h += '<div class="stats">' + stat('Spent', money(m.t.spent)) + stat('Views', fmt(m.t.views)) + stat('Landing page views', m.t.lpv ? fmt(m.t.lpv) : '—', m.t.lpv ? 'tracked ads' : 'Not tracked this month') +
       stat('Best cost per LPV', m.t.best ? '<span class="best">' + cpl(m.t.best.c) + '</span>' : '—', m.t.best ? short(m.t.best.asset, 44) : '') + '</div></section>';
 
-    h += '<section><div class="tw"><table><thead><tr><th>Platform</th><th>Ad</th><th class="num">Views</th><th class="num">LPV</th><th class="num">Cost / LPV</th><th class="num">Spent</th></tr></thead><tbody>' +
+    if (m.stats && m.stats.length) h += '<section>' + extraStats(m.stats, 'three') + '</section>';
+    h += '<section><div class="tw"><table><thead><tr><th>Platform</th><th>Ad</th><th class="num">Views</th><th class="num">Cost / view</th><th class="num">LPV</th><th class="num">Cost / LPV</th><th class="num">Spent</th></tr></thead><tbody>' +
       m.rows.map(function (r) {
         var u = safeUrl(r.link), u2 = safeUrl(r.link2);
         var nt = [];
@@ -116,7 +128,7 @@
         if (r.notes) nt.push(r.notes);
         return '<tr><td>' + badge(r) + '</td><td>' + (u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(r.asset) + '</a>' : esc(r.asset)) +
           (u2 ? '<a class="sm" href="' + esc(u2) + '" target="_blank" rel="noopener">Instagram</a>' : '') + (nt.length ? '<div class="rn">' + esc(nt.join(' · ')) + '</div>' : '') + '</td>' +
-          '<td class="num">' + (r.views ? fmt(r.views) : '—') + '</td><td class="num">' + (r.lpv ? fmt(r.lpv) : '—') + '</td><td class="num">' + (r.lpv && r.c != null ? cpl(r.c) : '—') + '</td><td class="num"><b>' + money(r.spent) + '</b></td></tr>';
+          '<td class="num">' + (r.views ? fmt(r.views) : '—') + '</td><td class="num">' + (r.views && r.spent ? cpv(r.spent / r.views) : '—') + '</td><td class="num">' + (r.lpv ? fmt(r.lpv) : '—') + '</td><td class="num">' + (r.lpv && r.c != null ? cpl(r.c) : '—') + '</td><td class="num"><b>' + money(r.spent) + '</b></td></tr>';
       }).join('') + '</tbody></table></div></section>';
 
     var A = m.rows.filter(function (r) { return r.lpv; }).sort(function (a, b) { return b.lpv - a.lpv; }).map(function (r) { return { name: r.asset, v: r.lpv, g: r.g }; });
